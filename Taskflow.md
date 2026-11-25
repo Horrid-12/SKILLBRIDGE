@@ -255,6 +255,13 @@ Palette/typography conflict (would re-do tokens.css + all token-driven classes +
       is AA on `info` in both themes (dark cyan / light #0e7490). Zero-match verified for all legacy palette classes,
       `text-white`, hex literals and emojis. Build green. Note: `.badge-*` aliases were already token-free before this
       sweep and are tracked separately as BUG-027 (Open) — not introduced here.
+- [x] P4.2. `/dashboard` cockpit swept (2026-11-25). Same mapping (slate→ink/canvas/line, fit-* legacy classes replaced by
+      tokens/utility intent: `text-fit-*`→positive/info, `btn-fit`→`btn-glow`, `bg-fit-surface/80`/`bg-fit-glow`→`bg-raised`/
+      `bg-hero-mesh`, `bar-fit`→`bg-brand-500` for chart placeholders, rose/amber alert chips→critical/warning/info tints,
+      table hover→`hover:bg-raised`). `SkillBridge` header uses `text-info` (accent) + `text-ink`, not gradient text (avoids
+      relying on legacy gradient class). `badge-aligned/-update/-critical` still used for course status pills (unchanged) and
+      covered by BUG-027. Zero-match verified for legacy palette classes, `text-white`, `fit-`, `bar-fit`, `btn-fit`, hex
+      literals and emojis. Build green.
 - [ ] Each page ticks the FULL "Naukri-alignment checkpoints" list (see Compass section) in its commit
 - [ ] Auth pages: white card on platinum canvas, calm 2-col form, neon-orange CTA — drop the dark-glass login look
 - [ ] QA sweep: dark + light, all 18 routes, mobile (≤390px), keyboard nav, contrast spot-check, no console errors
