@@ -77,18 +77,18 @@ export default function SkillMatrixPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-info-tint text-info border border-info">
               LABOUR-MARKET DEFICIT MATRIX
             </span>
-            <span className="text-xs text-slate-500">•</span>
-            <span className="text-xs text-emerald-400 font-mono">
+            <span className="text-xs text-ink-faint">•</span>
+            <span className="text-xs text-positive font-mono">
               Simulated / Prototype Data
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white mt-1">
+          <h1 className="text-3xl sm:text-4xl font-black text-ink mt-1">
             Skill Intelligence Matrix
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
             Granular demand-supply differential index mapping emerging tech requirements, salary benchmarks, and district deficits.
           </p>
         </div>
@@ -96,7 +96,7 @@ export default function SkillMatrixPage() {
         <div className="flex items-center gap-3 flex-wrap">
           <button
             onClick={() => setIsSourcesModalOpen(true)}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-slate-900 border border-slate-700 hover:text-white transition-all flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted bg-canvas border border-line hover:text-ink transition-all flex items-center gap-1.5"
           >
             <span className="inline-flex items-center"><Info className="w-3.5 h-3.5" /></span>
             <span>Data Transparency</span>
@@ -109,11 +109,11 @@ export default function SkillMatrixPage() {
       </div>
 
       {/* Simulated Prototype Banner */}
-      <div className="p-3.5 rounded-2xl bg-blue-950/40 border border-blue-800/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2.5 text-slate-300">
+      <div className="p-3.5 rounded-2xl bg-info-tint border border-info flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-2.5 text-ink-muted">
           <BarChart3 className="w-4 h-4 shrink-0" />
           <span>
-            <strong className="text-white">Prototype Intelligence Engine:</strong> Metrics reflect synthesized regional job postings and employer survey forecasts for {timePeriod}.
+            <strong className="text-ink">Prototype Intelligence Engine:</strong> Metrics reflect synthesized regional job postings and employer survey forecasts for {timePeriod}.
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -123,8 +123,8 @@ export default function SkillMatrixPage() {
               onClick={() => setTimePeriod(period)}
               className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
                 timePeriod === period
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-brand-500 text-brand-50 shadow-sm"
+                  : "text-ink-muted hover:text-ink"
               }`}
             >
               {period}
@@ -154,11 +154,11 @@ export default function SkillMatrixPage() {
           </div>
 
           {/* View mode toggle */}
-          <div className="bg-slate-900 border border-slate-800 rounded-xl p-1 flex items-center text-xs self-start lg:self-auto">
+          <div className="bg-canvas border border-line rounded-xl p-1 flex items-center text-xs self-start lg:self-auto">
             <button
               onClick={() => setViewMode("table")}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-                viewMode === "table" ? "bg-blue-600 text-white" : "text-slate-400 hover:text-white"
+                viewMode === "table" ? "bg-brand-500 text-brand-50" : "text-ink-muted hover:text-ink"
               }`}
             >
               <span className="inline-flex items-center gap-1.5"><ClipboardList className="w-3.5 h-3.5" /> Intelligence Table</span>
@@ -166,7 +166,7 @@ export default function SkillMatrixPage() {
             <button
               onClick={() => setViewMode("heatmap")}
               className={`px-3 py-1.5 rounded-lg font-bold transition-all ${
-                viewMode === "heatmap" ? "bg-blue-600 text-white" : "text-slate-400 hover:text-white"
+                viewMode === "heatmap" ? "bg-brand-500 text-brand-50" : "text-ink-muted hover:text-ink"
               }`}
             >
               <span className="inline-flex items-center gap-1.5"><Flame className="w-3.5 h-3.5" /> Deficit Heatmap</span>
@@ -175,15 +175,15 @@ export default function SkillMatrixPage() {
         </div>
 
         {/* Dropdowns row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800/80">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-line">
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               Sector
             </label>
             <select
               value={selectedSector}
               onChange={(e) => setSelectedSector(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
             >
               {sectors.map((s) => (
                 <option key={s} value={s}>
@@ -194,13 +194,13 @@ export default function SkillMatrixPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               District
             </label>
             <select
               value={selectedDistrict}
               onChange={(e) => setSelectedDistrict(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
             >
               {districts.map((d) => (
                 <option key={d} value={d}>
@@ -211,13 +211,13 @@ export default function SkillMatrixPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               Proficiency
             </label>
             <select
               value={selectedProficiency}
               onChange={(e) => setSelectedProficiency(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
             >
               <option value="All">All Proficiencies</option>
               <option value="Beginner">Beginner</option>
@@ -227,13 +227,13 @@ export default function SkillMatrixPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               Deficit Priority
             </label>
             <select
               value={selectedPriority}
               onChange={(e) => setSelectedPriority(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+              className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
             >
               <option value="All">All Priorities</option>
               <option value="CRITICAL">CRITICAL</option>
@@ -260,12 +260,12 @@ export default function SkillMatrixPage() {
                 onClick={() => handleOpenReasoning(item)}
                 className={`glass-card p-5 cursor-pointer transition-all hover:scale-[1.02] relative group ${
                   isCritical
-                    ? "border-rose-500/50 bg-rose-950/20 shadow-lg shadow-rose-950/30"
+                    ? "border-critical bg-critical-tint"
                     : isHigh
-                    ? "border-amber-500/40 bg-amber-950/20"
+                    ? "border-warning bg-warning-tint"
                     : isOversupplied
-                    ? "border-cyan-500/40 bg-cyan-950/20"
-                    : "border-slate-800 bg-slate-900/50"
+                    ? "border-info bg-info-tint"
+                    : "border-line bg-canvas"
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -277,17 +277,17 @@ export default function SkillMatrixPage() {
                         ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
                         : isOversupplied
                         ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
-                        : "bg-blue-500/20 text-blue-300 border-blue-500/40"
+                        : "bg-info-tint text-info border-info"
                     }`}
                   >
                     {item.priority}
                   </span>
-                  <span className="text-[11px] font-mono font-bold text-emerald-400">
+                  <span className="text-[11px] font-mono font-bold text-positive">
                     {item.growthRate}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-white mb-1 group-hover:text-blue-300 transition-colors">
+                <h3 className="text-base font-bold text-ink mb-1 group-hover:text-info transition-colors">
                   {item.skill}
                 </h3>
                 <p className="text-[11px] text-slate-400 mb-3">{item.sector}</p>
@@ -324,7 +324,7 @@ export default function SkillMatrixPage() {
         <div className="glass-card p-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400 uppercase tracking-wider text-[10px]">
+              <tr className="border-b border-line text-ink-faint uppercase tracking-wider text-[10px]">
                 <th className="pb-3 font-bold">Skill Competency</th>
                 <th className="pb-3 font-bold text-center">Industry Demand</th>
                 <th className="pb-3 font-bold text-center">Trained Supply</th>
@@ -340,11 +340,11 @@ export default function SkillMatrixPage() {
             </thead>
             <tbody className="divide-y divide-slate-800/60">
               {filteredSkills.map((item) => (
-                <tr key={item.id} className="hover:bg-slate-900/60 transition-colors group">
+                <tr key={item.id} className="hover:bg-raised transition-colors group">
                   {/* Skill Name */}
                   <td className="py-3.5 pr-3">
-                    <p className="font-bold text-white text-xs">{item.skill}</p>
-                    <span className="text-[10px] text-slate-400">{item.sector}</span>
+                    <p className="font-bold text-ink text-xs">{item.skill}</p>
+                    <span className="text-[10px] text-ink-muted">{item.sector}</span>
                   </td>
 
                   {/* Demand Score */}
@@ -371,7 +371,7 @@ export default function SkillMatrixPage() {
                           ? "bg-amber-950/60 text-amber-300 border border-amber-800/60"
                           : item.gap < 0
                           ? "bg-cyan-950/60 text-cyan-300 border border-cyan-800/60"
-                          : "bg-blue-950/60 text-blue-300 border border-blue-800/60"
+                          : "bg-info-tint text-info border border-info"
                       }`}
                     >
                       {item.gap > 0 ? `+${item.gap}` : item.gap}
@@ -426,7 +426,7 @@ export default function SkillMatrixPage() {
                   <td className="py-3.5 pl-2 text-right">
                     <button
                       onClick={() => handleOpenReasoning(item)}
-                      className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-blue-600/20 text-blue-300 hover:bg-blue-600 hover:text-white border border-blue-500/30 transition-all"
+                      className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-info-tint text-info hover:bg-brand-500 hover:text-brand-50 border border-info transition-all"
                     >
                       Explain →
                     </button>
