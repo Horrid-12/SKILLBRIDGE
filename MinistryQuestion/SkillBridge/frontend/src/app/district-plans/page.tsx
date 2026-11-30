@@ -66,16 +66,16 @@ export default function DistrictPlansPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-positive-tint text-positive border border-positive">
               DECENTRALIZED CAPACITY ROADMAP
             </span>
-            <span className="text-xs text-slate-500">•</span>
-            <span className="text-xs text-slate-400">8 Core Industrial Clusters</span>
+            <span className="text-xs text-ink-faint">•</span>
+            <span className="text-xs text-ink-muted">8 Core Industrial Clusters</span>
           </div>
-          <h1 className="text-3xl font-black text-white mt-1">
+          <h1 className="text-3xl font-black text-ink mt-1">
             District Strategic Training Plans
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
             Localized vocational seat quotas, faculty upskilling quotas, and lab infrastructure grants tailored to regional industrial corridors.
           </p>
         </div>
@@ -107,10 +107,10 @@ export default function DistrictPlansPage() {
         {/* Left Column: District Corridor Selector */}
         <div className="lg:col-span-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">
+            <h3 className="text-xs font-bold text-ink-faint uppercase tracking-wider">
               Select Regional Corridor
             </h3>
-            <span className="text-[10px] font-mono text-slate-500">
+            <span className="text-[10px] font-mono text-ink-faint">
               Click to inspect dossier
             </span>
           </div>
@@ -124,29 +124,29 @@ export default function DistrictPlansPage() {
                   onClick={() => setSelectedDistrict(d)}
                   className={`p-4 rounded-xl cursor-pointer border transition-all ${
                     isSelected
-                      ? "bg-blue-950/70 border-blue-500 shadow-lg shadow-blue-950/40 ring-1 ring-blue-400"
-                      : "bg-slate-900/70 border-slate-800 hover:border-slate-700 hover:bg-slate-850"
+                      ? "bg-info-tint border-info shadow-lg"
+                      : "bg-canvas border-line hover:border-info hover:bg-raised"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-bold text-white">{d.district}</h4>
-                      <span className="text-[10px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.2 rounded">
+                      <h4 className="text-sm font-bold text-ink">{d.district}</h4>
+                      <span className="text-[10px] font-mono text-ink-muted bg-raised px-1.5 py-0.5 rounded border border-line">
                         {d.regionCode}
                       </span>
                     </div>
-                    <span className="text-xs font-mono font-bold text-emerald-400">
+                    <span className="text-xs font-mono font-bold text-positive">
                       {d.placementRate}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-400 mb-2 truncate">
+                  <p className="text-xs text-ink-muted mb-2 truncate">
                     {d.majorIndustries.slice(0, 2).join(" • ")}
                   </p>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono border-t border-slate-800/80 pt-2">
-                    <span className="text-blue-400 font-semibold">{d.totalVacancies.toLocaleString()} Vacancies</span>
-                    <span className="text-slate-400">{d.activeTrainees.toLocaleString()} Trainees</span>
+                  <div className="flex items-center justify-between text-[11px] text-ink-faint font-mono border-t border-line pt-2">
+                    <span className="text-info font-semibold">{d.totalVacancies.toLocaleString()} Vacancies</span>
+                    <span className="text-ink-muted">{d.activeTrainees.toLocaleString()} Trainees</span>
                   </div>
                 </div>
               );
@@ -156,48 +156,48 @@ export default function DistrictPlansPage() {
 
         {/* Right Column: Strategic Action Plan Dossier */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="glass-card p-6 border-blue-500/30 space-y-6">
+          <div className="glass-card p-6 border-info space-y-6">
             {/* Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
               <div>
-                <span className="text-[10px] font-mono uppercase bg-blue-500/15 text-blue-300 px-2 py-0.5 rounded border border-blue-500/30">
+                <span className="text-[10px] font-mono uppercase bg-info-tint text-info px-2 py-0.5 rounded border border-info">
                   DISTRICT DOSSIER • {selectedDistrict.regionCode}
                 </span>
-                <h2 className="text-2xl font-black text-white mt-1">
+                <h2 className="text-2xl font-black text-ink mt-1">
                   {selectedDistrict.district} Strategic Training Roadmap
                 </h2>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Priority: <strong className="text-amber-300">{selectedDistrict.priorityLevel}</strong>
+                <p className="text-xs text-ink-muted mt-0.5">
+                  Priority: <strong className="text-warning">{selectedDistrict.priorityLevel}</strong>
                 </p>
               </div>
 
-              <div className="text-right bg-slate-950 px-4 py-2.5 rounded-xl border border-slate-800 flex-shrink-0">
-                <span className="text-2xl font-black text-emerald-400 font-mono">
+              <div className="text-right bg-canvas px-4 py-2.5 rounded-xl border border-line flex-shrink-0">
+                <span className="text-2xl font-black text-positive font-mono">
                   {selectedDistrict.placementRate}
                 </span>
-                <p className="text-[10px] text-slate-400 uppercase font-semibold">Placement Rate</p>
+                <p className="text-[10px] text-ink-faint uppercase font-semibold">Placement Rate</p>
               </div>
             </div>
 
             {/* Metrics Breakdown Grid */}
             <div className="grid grid-cols-3 gap-3">
-              <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-medium">Open Vacancies</span>
-                <p className="text-xl font-black text-blue-400 mt-0.5">
+              <div className="bg-canvas p-3.5 rounded-xl border border-line text-center">
+                <span className="text-[10px] text-ink-faint uppercase font-medium">Open Vacancies</span>
+                <p className="text-xl font-black text-info mt-0.5">
                   {selectedDistrict.totalVacancies.toLocaleString()}
                 </p>
               </div>
 
-              <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-medium">Active Trainees</span>
-                <p className="text-xl font-black text-white mt-0.5">
+              <div className="bg-canvas p-3.5 rounded-xl border border-line text-center">
+                <span className="text-[10px] text-ink-faint uppercase font-medium">Active Trainees</span>
+                <p className="text-xl font-black text-ink mt-0.5">
                   {selectedDistrict.activeTrainees.toLocaleString()}
                 </p>
               </div>
 
-              <div className="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-center">
-                <span className="text-[10px] text-slate-400 uppercase font-medium">Placements Recorded</span>
-                <p className="text-xl font-black text-emerald-400 mt-0.5">
+              <div className="bg-canvas p-3.5 rounded-xl border border-line text-center">
+                <span className="text-[10px] text-ink-faint uppercase font-medium">Placements Recorded</span>
+                <p className="text-xl font-black text-positive mt-0.5">
                   {selectedDistrict.placedTrainees.toLocaleString()}
                 </p>
               </div>
@@ -205,15 +205,15 @@ export default function DistrictPlansPage() {
 
             {/* Anchor Sectors & Demanded Competencies */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              <div className="p-4 rounded-xl bg-canvas border border-line space-y-2">
+                <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
                   Major Anchor Sectors
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedDistrict.majorIndustries.map((ind) => (
                     <span
                       key={ind}
-                      className="bg-slate-900 text-slate-200 border border-slate-700 px-2 py-0.5 rounded text-[11px]"
+                      className="bg-raised text-ink-muted border border-line px-2 py-0.5 rounded text-[11px]"
                     >
                       {ind}
                     </span>
@@ -221,15 +221,15 @@ export default function DistrictPlansPage() {
                 </div>
               </div>
 
-              <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+              <div className="p-4 rounded-xl bg-canvas border border-line space-y-2">
+                <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
                   Top Demanded Competencies
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedDistrict.topSkillsDemanded.map((skill) => (
                     <span
                       key={skill}
-                      className="bg-blue-950/70 text-blue-300 border border-blue-800 px-2 py-0.5 rounded text-[11px]"
+                      className="bg-info-tint text-info border border-info px-2 py-0.5 rounded text-[11px]"
                     >
                       <Check className="w-3 h-3 inline-block mr-1 -mt-0.5" />{skill}
                     </span>
