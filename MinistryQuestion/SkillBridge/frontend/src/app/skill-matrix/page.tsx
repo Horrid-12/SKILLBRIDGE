@@ -138,7 +138,7 @@ export default function SkillMatrixPage() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           {/* Search input */}
           <div className="flex-1 max-w-md">
-            <label htmlFor="skill-matrix-search" className="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+            <label htmlFor="skill-matrix-search" className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1.5">
               Search Skills
             </label>
             <div className="relative">
@@ -147,9 +147,10 @@ export default function SkillMatrixPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                placeholder="Search by skill name, tag, or cluster..."
+                className="w-full bg-canvas border border-line rounded-xl pl-9 pr-4 py-2.5 text-xs text-ink placeholder:text-ink-faint focus:outline-none focus:border-info"
               />
-              <span className="absolute left-3 top-2.5 text-slate-500"><Search className="w-3.5 h-3.5" /></span>
+              <span className="absolute left-3 top-2.5 text-ink-faint"><Search className="w-3.5 h-3.5" /></span>
             </div>
           </div>
 
@@ -272,11 +273,11 @@ export default function SkillMatrixPage() {
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                       isCritical
-                        ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+                        ? "bg-critical-tint text-critical border-critical"
                         : isHigh
-                        ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                        ? "bg-warning-tint text-warning border-warning"
                         : isOversupplied
-                        ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
+                        ? "bg-info-tint text-info border-info"
                         : "bg-info-tint text-info border-info"
                     }`}
                   >
@@ -290,30 +291,30 @@ export default function SkillMatrixPage() {
                 <h3 className="text-base font-bold text-ink mb-1 group-hover:text-info transition-colors">
                   {item.skill}
                 </h3>
-                <p className="text-[11px] text-slate-400 mb-3">{item.sector}</p>
+                <p className="text-[11px] text-ink-faint mb-3">{item.sector}</p>
 
                 {/* Demand vs Supply Gauge */}
-                <div className="space-y-1.5 mb-3 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80">
+                <div className="space-y-1.5 mb-3 bg-canvas p-2.5 rounded-xl border border-line">
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-slate-400">Demand: <strong className="text-white font-mono">{item.demandScore}</strong></span>
-                    <span className="text-slate-400">Supply: <strong className="text-slate-300 font-mono">{item.supplyScore}</strong></span>
-                    <span className={`font-bold font-mono ${item.gap > 0 ? "text-rose-400" : "text-cyan-400"}`}>
+                    <span className="text-ink-muted">Demand: <strong className="text-ink font-mono">{item.demandScore}</strong></span>
+                    <span className="text-ink-muted">Supply: <strong className="text-ink-muted font-mono">{item.supplyScore}</strong></span>
+                    <span className={`font-bold font-mono ${item.gap > 0 ? "text-critical" : "text-info"}`}>
                       {item.gap > 0 ? `+${item.gap} Gap` : `${item.gap} Surplus`}
                     </span>
                   </div>
-                  <div className="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                  <div className="w-full bg-raised rounded-full h-1.5 overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
-                        item.gap > 45 ? "bg-rose-500" : item.gap > 25 ? "bg-amber-500" : "bg-cyan-400"
+                        item.gap > 45 ? "bg-critical" : item.gap > 25 ? "bg-warning" : "bg-info"
                       }`}
                       style={{ width: `${Math.min(100, (item.demandScore / 100) * 100)}%` }}
                     />
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+                <div className="flex items-center justify-between text-[11px] text-ink-faint pt-1 border-t border-line">
                   <span>{item.openings} Openings</span>
-                  <span className="font-mono text-emerald-400 font-bold">{item.avgSalary}</span>
+                  <span className="font-mono text-positive font-bold">{item.avgSalary}</span>
                 </div>
               </div>
             );
@@ -348,15 +349,15 @@ export default function SkillMatrixPage() {
                   </td>
 
                   {/* Demand Score */}
-                  <td className="py-3.5 px-2 text-center font-mono font-bold text-white">
-                    <span className="bg-slate-900 px-2 py-1 rounded border border-slate-800">
+                  <td className="py-3.5 px-2 text-center font-mono font-bold text-ink">
+                    <span className="bg-canvas px-2 py-1 rounded border border-line">
                       {item.demandScore}
                     </span>
                   </td>
 
                   {/* Supply Score */}
-                  <td className="py-3.5 px-2 text-center font-mono text-slate-300">
-                    <span className="bg-slate-900 px-2 py-1 rounded border border-slate-800">
+                  <td className="py-3.5 px-2 text-center font-mono text-ink-muted">
+                    <span className="bg-canvas px-2 py-1 rounded border border-line">
                       {item.supplyScore}
                     </span>
                   </td>
@@ -366,11 +367,11 @@ export default function SkillMatrixPage() {
                     <span
                       className={`font-mono font-black px-2 py-0.5 rounded text-[11px] ${
                         item.gap > 45
-                          ? "bg-rose-950/60 text-rose-300 border border-rose-800/60"
+                          ? "bg-critical-tint text-critical border border-critical"
                           : item.gap > 25
-                          ? "bg-amber-950/60 text-amber-300 border border-amber-800/60"
+                          ? "bg-warning-tint text-warning border border-warning"
                           : item.gap < 0
-                          ? "bg-cyan-950/60 text-cyan-300 border border-cyan-800/60"
+                          ? "bg-info-tint text-info border border-info"
                           : "bg-info-tint text-info border border-info"
                       }`}
                     >
@@ -379,28 +380,28 @@ export default function SkillMatrixPage() {
                   </td>
 
                   {/* Growth Rate */}
-                  <td className="py-3.5 px-2 text-center font-mono font-bold text-emerald-400">
+                  <td className="py-3.5 px-2 text-center font-mono font-bold text-positive">
                     {item.growthRate}
                   </td>
 
                   {/* Openings */}
-                  <td className="py-3.5 px-2 text-center font-mono font-bold text-slate-200">
+                  <td className="py-3.5 px-2 text-center font-mono font-bold text-ink-muted">
                     {item.openings.toLocaleString()}
                   </td>
 
                   {/* Avg Salary */}
-                  <td className="py-3.5 px-2 text-right font-mono font-bold text-emerald-300">
+                  <td className="py-3.5 px-2 text-right font-mono font-bold text-positive">
                     {item.avgSalary}
                   </td>
 
                   {/* Districts */}
-                  <td className="py-3.5 px-2 text-slate-300 text-[11px]">
+                  <td className="py-3.5 px-2 text-ink-muted text-[11px]">
                     {item.districtDemand.join(", ")}
                   </td>
 
                   {/* Proficiency */}
                   <td className="py-3.5 px-2 text-center">
-                    <span className="text-[10px] font-mono text-slate-300 bg-slate-800 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-ink-muted bg-raised px-2 py-0.5 rounded border border-line">
                       {item.requiredProficiency}
                     </span>
                   </td>
@@ -414,7 +415,7 @@ export default function SkillMatrixPage() {
                           : item.priority === "HIGH"
                           ? "badge-update"
                           : item.priority === "OVERSUPPLIED"
-                          ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
+                          ? "bg-info-tint text-info border-info"
                           : "badge-aligned"
                       }`}
                     >
