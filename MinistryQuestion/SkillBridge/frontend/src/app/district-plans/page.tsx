@@ -239,33 +239,33 @@ export default function DistrictPlansPage() {
             </div>
 
             {/* Strategic Quota & Capacity Interventions */}
-            <div className="p-4 rounded-xl bg-blue-950/30 border border-blue-900/40 space-y-3">
-              <h4 className="text-xs font-bold text-blue-300 uppercase tracking-wider">
+            <div className="p-4 rounded-xl bg-info-tint border border-info space-y-3">
+              <h4 className="text-xs font-bold text-info uppercase tracking-wider">
                 Mandated District Policy Interventions
               </h4>
 
-              <div className="space-y-2 text-xs text-slate-300">
-                <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-2.5">
-                  <span className="text-blue-400 font-bold">1.</span>
+              <div className="space-y-2 text-xs text-ink-muted">
+                <div className="p-3 rounded-lg bg-canvas border border-line flex items-start gap-2.5">
+                  <span className="text-info font-bold">1.</span>
                   <div>
-                    <strong className="text-white">Seat Quota Adjustment: </strong>
+                    <strong className="text-ink">Seat Quota Adjustment: </strong>
                     <span>{selectedDistrict.recommendedSeatAdjustment}</span>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-2.5">
-                  <span className="text-blue-400 font-bold">2.</span>
+                <div className="p-3 rounded-lg bg-canvas border border-line flex items-start gap-2.5">
+                  <span className="text-info font-bold">2.</span>
                   <div>
-                    <strong className="text-white">Faculty Upskilling Quota: </strong>
-                    <span>Schedule industry certification for <strong className="text-amber-300">{selectedDistrict.trainerUpskillQuota} instructors</strong>.</span>
+                    <strong className="text-ink">Faculty Upskilling Quota: </strong>
+                    <span>Schedule industry certification for <strong className="text-warning">{selectedDistrict.trainerUpskillQuota} instructors</strong>.</span>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-slate-900 border border-slate-800 flex items-start gap-2.5">
-                  <span className="text-blue-400 font-bold">3.</span>
+                <div className="p-3 rounded-lg bg-canvas border border-line flex items-start gap-2.5">
+                  <span className="text-info font-bold">3.</span>
                   <div>
-                    <strong className="text-white">Lab Infrastructure Grants: </strong>
-                    <span>Upgrade <strong className="text-purple-300">{selectedDistrict.labUpgradesRequired} vocational institute labs</strong> with virtual sandboxes.</span>
+                    <strong className="text-ink">Lab Infrastructure Grants: </strong>
+                    <span>Upgrade <strong className="text-info">{selectedDistrict.labUpgradesRequired} vocational institute labs</strong> with virtual sandboxes.</span>
                   </div>
                 </div>
               </div>
@@ -273,14 +273,14 @@ export default function DistrictPlansPage() {
 
             {/* Recommended New Programs */}
             <div>
-              <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">
+              <span className="text-xs font-bold text-ink-faint uppercase tracking-wider block mb-2">
                 Recommended New Program Launches for {selectedDistrict.district}:
               </span>
               <div className="flex flex-wrap gap-2">
                 {selectedDistrict.recommendedNewCourses.map((crs) => (
                   <span
                     key={crs}
-                    className="bg-emerald-950/40 text-emerald-300 border border-emerald-800/50 px-3 py-1 rounded-lg text-xs font-semibold"
+                    className="bg-positive-tint text-positive border border-positive px-3 py-1 rounded-lg text-xs font-semibold"
                   >
                     + {crs}
                   </span>
