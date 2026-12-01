@@ -54,31 +54,23 @@ export default function CoursesPage() {
   const emergingCount = courses.filter((c) => c.decisionStatus === "EMERGING / HIGH PRIORITY").length;
 
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-info-tint text-info border border-info">
-              STATE VOCATIONAL CATALOG
-            </span>
-            <span className="text-xs text-ink-faint">•</span>
-            <span className="text-xs text-ink-muted">{courses.length} Accredited Programs</span>
-          </div>
-          <h1 className="text-3xl font-black text-ink mt-1">
-            {lens === "student" ? "Explore Courses" : "Course Modernization & Alignment Tracker"}
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            {lens === "student" ? "Accredited Courses" : "Course Modernization Tracker"}
           </h1>
-          <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
             {lens === "student"
-              ? "See what each course teaches, how long it runs, and how well its graduates get placed."
-              : "Audit 6-factor Course Modernization Scores (0–100), inspect missing industry modules, and execute policy decisions."}
+              ? `${courses.length} accredited programs — skills covered, duration, and graduate placement rates.`
+              : "6-factor Course Modernization Scores (0–100), missing industry modules, and syllabus actions."}
           </p>
         </div>
 
         <div className="flex flex-col items-start sm:items-end gap-2">
-          {/* Lens Toggle: student vs admin view of the same catalog */}
           <div
-            className="inline-flex p-1 rounded-xl bg-raised border border-line"
+            className="inline-flex p-1 rounded-lg bg-surface border border-line"
             role="tablist"
             aria-label="Catalog view"
           >
@@ -88,12 +80,13 @@ export default function CoursesPage() {
             ] as const).map((opt) => (
               <button
                 key={opt.key}
+                type="button"
                 role="tab"
                 aria-selected={lens === opt.key}
                 onClick={() => setLens(opt.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-3 py-1 rounded-md text-xs font-semibold transition-colors ${
                   lens === opt.key
-                    ? "bg-cta text-charcoal shadow-sm"
+                    ? "bg-brand-500 text-brand-50"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -102,19 +95,18 @@ export default function CoursesPage() {
             ))}
           </div>
 
-          {/* Status Counters — admin lens only (policy vocabulary) */}
           {lens === "admin" && (
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="badge-aligned px-3 py-1 rounded-full text-xs font-bold">
+            <div className="flex items-center gap-2 flex-wrap text-xs">
+              <span className="badge-aligned px-2.5 py-0.5 rounded-full font-semibold">
                 {alignedCount} Aligned
               </span>
-              <span className="badge-update px-3 py-1 rounded-full text-xs font-bold">
+              <span className="badge-update px-2.5 py-0.5 rounded-full font-semibold">
                 {updateCount} Update Needed
               </span>
-              <span className="badge-critical px-3 py-1 rounded-full text-xs font-bold">
+              <span className="badge-critical px-2.5 py-0.5 rounded-full font-semibold">
                 {oversuppliedCount} Oversupplied
               </span>
-              <span className="bg-info-tint text-info border border-info px-3 py-1 rounded-full text-xs font-bold">
+              <span className="bg-info-tint text-info border border-info px-2.5 py-0.5 rounded-full font-semibold">
                 {emergingCount} Emerging
               </span>
             </div>
@@ -123,11 +115,10 @@ export default function CoursesPage() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div className="glass-card p-4 flex flex-col md:flex-row items-center justify-between gap-4">
-        {/* Search Input */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="w-full md:w-96">
-          <label htmlFor="course-search" className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1.5">
-            Search Courses
+          <label htmlFor="course-search" className="block text-xs font-medium text-ink-muted mb-1">
+            Search courses
           </label>
           <div className="relative">
             <input
@@ -135,23 +126,24 @@ export default function CoursesPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-canvas border border-line rounded-xl pl-9 pr-4 py-2.5 text-xs text-ink placeholder:text-ink-faint focus:outline-none focus:border-info"
+              placeholder="Search by course name, code, or skill..."
+              className="w-full bg-surface border border-line rounded-lg pl-9 pr-4 py-2 text-xs text-ink placeholder:text-ink-faint focus:outline-none focus:border-info"
             />
-            <span className="absolute left-3 top-2.5 text-ink-faint"><Search className="w-3.5 h-3.5" /></span>
+            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-ink-faint" />
           </div>
         </div>
 
-        {/* Status Filter Tabs — admin lens only (decision-status vocabulary) */}
         {lens === "admin" && (
-          <div className="flex items-center gap-1.5 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
             {["All", "Aligned", "Update Needed", "Oversupplied", "Emerging"].map((st) => (
               <button
                 key={st}
+                type="button"
                 onClick={() => setSelectedStatus(st)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap border ${
                   selectedStatus === st
-                    ? "bg-brand-500 text-brand-50 shadow-sm"
-                    : "bg-canvas text-ink-muted border border-line hover:text-ink"
+                    ? "bg-brand-500 text-brand-50 border-brand-500"
+                    : "bg-surface text-ink-muted border-line hover:text-ink"
                 }`}
               >
                 {st}
@@ -161,11 +153,11 @@ export default function CoursesPage() {
         )}
       </div>
 
-      {/* Courses List */}
-      <div className="space-y-4">
+      {/* Hairline Course Catalog List */}
+      <div className="glass-card overflow-hidden">
         {filteredCourses.length === 0 ? (
-          <div className="glass-card p-12 text-center text-ink-muted">
-            <p className="text-lg font-bold text-ink mb-1">No matching courses found</p>
+          <div className="p-12 text-center text-ink-muted">
+            <p className="text-base font-bold text-ink mb-1">No matching courses found</p>
             <p className="text-xs">
               {lens === "student"
                 ? "Try adjusting your search terms."
@@ -173,266 +165,196 @@ export default function CoursesPage() {
             </p>
           </div>
         ) : (
-          filteredCourses.map((c) => {
-            const isAligned = c.decisionStatus === "ALIGNED";
-            const isUpdateNeeded = c.decisionStatus === "UPDATE REQUIRED";
-            const isOversupplied = c.decisionStatus === "OBSOLETE / OVERSUPPLIED";
-            const isEmerging = c.decisionStatus === "EMERGING / HIGH PRIORITY";
+          <div className="divide-y divide-line">
+            {filteredCourses.map((c) => {
+              const isAligned = c.decisionStatus === "ALIGNED";
+              const isUpdateNeeded = c.decisionStatus === "UPDATE REQUIRED";
+              const isEmerging = c.decisionStatus === "EMERGING / HIGH PRIORITY";
 
-            /* Student lens: Duration / Placement / Skills You'll Learn / readiness CTA.
-               No alignment scores, missing-modules flags, or policy directives — those
-               are administrator vocabulary (C3 lens split). */
-            if (lens === "student") {
-              return (
-                <div key={c.id} className="glass-card p-5 space-y-4 transition-all hover:border-line">
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2.5 flex-wrap mb-1.5">
-                        <h3 className="text-base font-bold text-ink tracking-tight">{c.name}</h3>
-                        <span className="text-[10px] text-ink-faint font-mono">
-                          {c.code} • {c.duration}
+              if (lens === "student") {
+                return (
+                  <div key={c.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-raised/40 transition-colors">
+                    <div className="flex-1 min-w-0 space-y-1.5">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h2 className="text-base font-bold text-ink">{c.name}</h2>
+                        <span className="text-xs text-ink-faint font-mono">
+                          {c.code} · {c.duration}
                         </span>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink-muted">
-                        <span>
-                          Graduates placed:{" "}
-                          <strong className="text-ink font-mono">
-                            {c.placed}/{c.enrolled}
-                          </strong>{" "}
-                          <span className="text-ink-faint">({c.placementRate}%)</span>
-                        </span>
-                        <span>
-                          Annual intake:{" "}
-                          <strong className="text-ink font-mono">{c.annualIntake}</strong>{" "}
-                          <span className="text-ink-faint">seats</span>
-                        </span>
-                      </div>
+                      <p className="text-xs text-ink-muted">
+                        Graduates placed: <strong className="text-ink font-mono">{c.placed}/{c.enrolled}</strong> ({c.placementRate}%) · Annual intake:{" "}
+                        <strong className="text-ink font-mono">{c.annualIntake}</strong> seats
+                      </p>
 
-                      <div className="mt-3">
-                        <span className="text-[10px] font-bold text-ink-faint uppercase tracking-wider">
-                          Skills you&apos;ll learn
-                        </span>
-                        <div className="flex gap-1.5 flex-wrap items-center mt-1.5">
-                          {c.activeSkills.map((skill) => (
-                            <span
-                              key={skill}
-                              className="bg-raised text-ink-muted border border-line px-2 py-0.5 rounded text-[11px] font-medium"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
+                      <p className="text-xs text-ink-muted">
+                        <span className="text-ink-faint">Skills: </span>
+                        {c.activeSkills.join(" · ")}
+                      </p>
                     </div>
 
-                    <div className="flex flex-col items-stretch gap-2 flex-shrink-0">
-                      <div className="text-center sm:text-right">
-                        <span className="text-2xl font-black text-cta block leading-none">
+                    <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                      <div className="sm:text-right">
+                        <span className="text-xl font-bold font-mono tabular-nums text-positive block leading-none">
                           {c.placementRate}%
                         </span>
-                        <span className="text-[10px] text-ink-faint">placement rate</span>
+                        <span className="text-[11px] text-ink-faint">placement rate</span>
                       </div>
-                      <Button variant="primary" size="sm" href="/career-readiness">
-                        See if I&apos;m Ready
+                      <Button variant="default" size="sm" href="/career-readiness">
+                        Check Readiness
                       </Button>
                     </div>
                   </div>
-                </div>
-              );
-            }
+                );
+              }
 
-            return (
-              <div
-                key={c.id}
-                className={`glass-card p-5 transition-all border space-y-4 ${
-                  isAligned
-                    ? "hover:border-positive"
-                    : isUpdateNeeded
-                    ? "hover:border-warning"
-                    : isOversupplied
-                    ? "hover:border-critical"
-                    : "hover:border-info"
-                }`}
-              >
-                {/* Top Row: Details & Score */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  {/* Left Column: Course Name & Metadata */}
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2.5 flex-wrap mb-1.5">
-                      <h3 className="text-base font-bold text-ink tracking-tight">
-                        {c.name}
-                      </h3>
-
-                      {/* Decision Status Badge */}
-                      <span
-                        className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${
-                          isAligned
-                            ? "badge-aligned"
-                            : isUpdateNeeded
-                            ? "badge-update"
-                            : isEmerging
-                            ? "bg-info-tint text-info border-info"
-                            : "badge-critical"
-                        }`}
-                      >
-                        {c.decisionStatus}
-                      </span>
-
-                      <span className="text-[10px] text-ink-faint font-mono">
-                        {c.code} • {c.duration}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-ink-muted mb-3">
-                      Enrolled: <strong className="text-info font-mono">{c.enrolled}</strong> • Placed:{" "}
-                      <strong className="text-positive font-mono">{c.placed}</strong> ({c.placementRate}% placement rate) • Annual Intake:{" "}
-                      <span className="font-mono text-ink-muted">{c.annualIntake} seats</span>
-                    </p>
-
-                    {/* Active and Missing Skills */}
-                    <div className="flex gap-1.5 flex-wrap items-center">
-                      <span className="text-[10px] font-bold text-ink-faint uppercase">Syllabus:</span>
-                      {c.activeSkills.slice(0, 5).map((skill) => (
+              return (
+                <div key={c.id} className="p-5 space-y-3 hover:bg-raised/40 transition-colors">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex-1 min-w-0 space-y-1.5">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h2 className="text-base font-bold text-ink">{c.name}</h2>
                         <span
-                          key={skill}
-                          className="bg-canvas text-ink-muted border border-line px-2 py-0.5 rounded text-[11px] font-medium"
+                          className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+                            isAligned
+                              ? "badge-aligned"
+                              : isUpdateNeeded
+                              ? "badge-update"
+                              : isEmerging
+                              ? "bg-info-tint text-info border-info"
+                              : "badge-critical"
+                          }`}
                         >
-                          {skill}
+                          {c.decisionStatus}
                         </span>
-                      ))}
+                        <span className="text-xs text-ink-faint font-mono">
+                          {c.code} · {c.duration}
+                        </span>
+                      </div>
+
+                      <p className="text-xs text-ink-muted">
+                        Enrolled: <strong className="text-ink font-mono">{c.enrolled}</strong> · Placed:{" "}
+                        <strong className="text-positive font-mono">{c.placed}</strong> ({c.placementRate}%) · Intake:{" "}
+                        <span className="font-mono">{c.annualIntake} seats</span>
+                      </p>
+
+                      <p className="text-xs text-ink-muted">
+                        <span className="text-ink-faint">Syllabus: </span>
+                        {c.activeSkills.slice(0, 5).join(" · ")}
+                      </p>
 
                       {c.missingSkills && c.missingSkills.length > 0 && (
-                        <span className="bg-critical-tint text-critical border border-critical px-2 py-0.5 rounded text-[11px] font-semibold">
-                          <AlertTriangle className="w-3 h-3 inline-block mr-1 -mt-0.5" />Missing: {c.missingSkills.join(", ")}
-                        </span>
+                        <p className="text-xs text-critical font-medium inline-flex items-center gap-1">
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                          Missing modules: {c.missingSkills.join(", ")}
+                        </p>
                       )}
                     </div>
-                  </div>
 
-                  {/* Right Column: Score & Action Controls */}
-                  <div className="flex items-center justify-between md:justify-end gap-5 border-t md:border-t-0 border-line pt-3 md:pt-0 flex-shrink-0">
-                    {/* Modernization Score Radial */}
-                    <div className="text-right">
-                      <div className="flex items-center justify-end gap-1.5 text-xs text-ink-muted">
-                        <span>Alignment Score:</span>
-                        <strong
-                          className={`font-mono font-black text-sm ${
-                            c.alignmentScore >= 85
-                              ? "text-positive"
-                              : c.alignmentScore >= 60
-                              ? "text-warning"
-                              : "text-critical"
-                          }`}
+                    <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+                      <div className="text-right">
+                        <button
+                          type="button"
+                          onClick={() => setExplainingCourse(c)}
+                          className="text-left group"
                         >
-                          {c.alignmentScore} / 100
-                        </strong>
+                          <span
+                            className={`font-mono font-bold text-lg tabular-nums ${
+                              c.alignmentScore >= 85
+                                ? "text-positive"
+                                : c.alignmentScore >= 60
+                                ? "text-warning"
+                                : "text-critical"
+                            }`}
+                          >
+                            {c.alignmentScore}/100
+                          </span>
+                          <span className="block text-[11px] text-info group-hover:underline inline-flex items-center gap-1">
+                            Explain score <Info className="w-3 h-3" />
+                          </span>
+                        </button>
                       </div>
 
-                      <div className="w-32 bg-canvas rounded-full h-2 mt-1.5 p-[1px] border border-line">
-                        <div
-                          className={`h-full rounded-full ${
-                            c.alignmentScore >= 85
-                              ? "bg-positive"
-                              : c.alignmentScore >= 60
-                              ? "bg-warning"
-                              : "bg-critical"
-                          }`}
-                          style={{ width: `${c.alignmentScore}%` }}
-                        />
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setInspectingCourse(c)}
+                          className="btn-secondary text-xs py-1.5 px-3"
+                        >
+                          Inspect
+                        </button>
+                        <Link
+                          href="/curriculum-advisor"
+                          className="btn-glow text-xs py-1.5 px-3"
+                        >
+                          AI Upgrade <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setExplainingCourse(c)}
-                        className="text-[11px] text-info hover:text-ink font-semibold mt-1 inline-flex items-center gap-1"
-                      >
-                        <span>Explain Score</span>
-                        <Info className="w-3 h-3" />
-                      </button>
-                    </div>
-
-                    {/* Action Buttons */}
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => setInspectingCourse(c)}
-                        className="px-3.5 py-2 text-xs font-semibold rounded-xl bg-canvas hover:bg-raised text-ink border border-line transition-all"
-                      >
-                        Inspect
-                      </button>
-
-                      <Link
-                        href="/curriculum-advisor"
-                        className="px-3.5 py-2 text-xs font-bold rounded-xl bg-info-tint text-info hover:bg-brand-500 hover:text-brand-50 border border-info transition-all flex items-center gap-1"
-                      >
-                        <span>AI Upgrade</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
                     </div>
                   </div>
-                </div>
 
-                {/* Policy Decision Engine Bar */}
-                <div className="p-3 rounded-xl bg-canvas border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold font-mono text-[11px] bg-raised px-2 py-0.5 rounded text-ink-muted border border-line">
-                      ACTION: {c.recommendedAction}
+                  <p className="text-xs text-ink-muted border-t border-line pt-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span>
+                      <strong className="font-mono text-ink mr-1.5">{c.recommendedAction}:</strong>
+                      {c.policyActionDetails}
                     </span>
-                    <span className="text-ink-muted">{c.policyActionDetails}</span>
-                  </div>
-                  <span className="text-[10px] font-mono text-ink-faint whitespace-nowrap">
-                    Last Reviewed: {c.lastReviewed}
-                  </span>
+                    <span className="text-[11px] font-mono text-ink-faint">Reviewed {c.lastReviewed}</span>
+                  </p>
                 </div>
-              </div>
-            );
-          })
+              );
+            })}
+          </div>
         )}
       </div>
 
-      {/* Score Explainer Modal */}
       <ScoreExplainerModal
         course={explainingCourse}
         onClose={() => setExplainingCourse(null)}
       />
 
-      {/* Course Detail Modal */}
-      {inspectingCourse && (
-        <CourseModal
-          course={{
-            id: inspectingCourse.id,
-            name: inspectingCourse.name,
-            provider: inspectingCourse.provider,
-            duration: inspectingCourse.duration,
-            enrolled: inspectingCourse.enrolled,
-            placement: inspectingCourse.placementRate,
-            alignment: inspectingCourse.alignmentScore,
-            status: inspectingCourse.decisionStatus === "ALIGNED" ? "Aligned" : inspectingCourse.decisionStatus === "UPDATE REQUIRED" ? "Update Needed" : inspectingCourse.decisionStatus === "EMERGING / HIGH PRIORITY" ? "Emerging" : "Oversupplied",
-            skills: inspectingCourse.activeSkills,
-            curriculum_summary: inspectingCourse.curriculumSummary,
-            missing_skills: inspectingCourse.missingSkills,
-            last_reviewed: inspectingCourse.lastReviewed
-          }}
-          onClose={() => setInspectingCourse(null)}
-          onCourseUpdated={(updated) => {
-            setCourses((prev) =>
-              prev.map((c) =>
-                c.id === updated.id
-                  ? {
-                      ...c,
-                      alignmentScore: updated.alignment,
-                      placementRate: updated.placement,
-                      activeSkills: updated.skills,
-                      missingSkills: updated.missing_skills || [],
-                      decisionStatus: "ALIGNED",
-                      recommendedAction: "KEEP"
-                    }
-                  : c
-              )
-            );
-          }}
-        />
-      )}
+      <CourseModal
+        course={
+          inspectingCourse
+            ? {
+                id: inspectingCourse.id,
+                name: inspectingCourse.name,
+                provider: inspectingCourse.provider,
+                duration: inspectingCourse.duration,
+                enrolled: inspectingCourse.enrolled,
+                placement: inspectingCourse.placementRate,
+                alignment: inspectingCourse.alignmentScore,
+                status:
+                  inspectingCourse.decisionStatus === "ALIGNED"
+                    ? "Aligned"
+                    : inspectingCourse.decisionStatus === "UPDATE REQUIRED"
+                    ? "Update Needed"
+                    : inspectingCourse.decisionStatus === "EMERGING / HIGH PRIORITY"
+                    ? "Emerging"
+                    : "Oversupplied",
+                skills: inspectingCourse.activeSkills,
+                curriculum_summary: inspectingCourse.scoreExplanation,
+                missing_skills: inspectingCourse.missingSkills,
+                last_reviewed: inspectingCourse.lastReviewed,
+              }
+            : null
+        }
+        onClose={() => setInspectingCourse(null)}
+        onCourseUpdated={(updated) => {
+          setCourses((prev) =>
+            prev.map((c) =>
+              c.id === updated.id
+                ? {
+                    ...c,
+                    alignmentScore: updated.alignment,
+                    activeSkills: updated.skills,
+                    missingSkills: updated.missing_skills ?? [],
+                    decisionStatus: updated.status === "Aligned" ? "ALIGNED" : c.decisionStatus,
+                  }
+                : c
+            )
+          );
+        }}
+      />
     </main>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { Check } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 
 export default function ForgotPasswordPage() {
@@ -20,10 +21,10 @@ export default function ForgotPasswordPage() {
       if (result.success) {
         setSuccess(true);
       } else {
-        setError(result.error || "Something went wrong");
+        setError(result.error || "Unable to send reset instructions. Verify your email and try again.");
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("Unable to reach password recovery service. Check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -31,53 +32,45 @@ export default function ForgotPasswordPage() {
 
   return (
     <main className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-8">
+      <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1px]">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <svg className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-            </div>
-            <span className="text-xl font-black text-white">Skill<span className="text-blue-500">Bridge</span></span>
-          </Link>
-          <h1 className="text-2xl font-bold text-white">Reset your password</h1>
-          <p className="text-sm text-slate-400 mt-1">Enter your email and we&apos;ll send you a reset link</p>
+          <h1 className="text-2xl font-bold text-ink">Reset your password</h1>
+          <p className="text-sm text-ink-muted mt-1">Enter your email and we&apos;ll send you a reset link</p>
         </div>
 
         {success ? (
           <div className="glass-card p-8 text-center space-y-4">
-            <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-              <svg className="w-8 h-8 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
+            <div className="w-14 h-14 mx-auto rounded-full bg-positive-tint border border-positive flex items-center justify-center text-positive">
+              <Check className="w-7 h-7" />
             </div>
-            <h2 className="text-lg font-bold text-white">Check your email</h2>
-            <p className="text-sm text-slate-400">
-              If an account exists for <span className="text-white font-medium">{email}</span>, we&apos;ve sent password reset instructions.
+            <h2 className="text-lg font-bold text-ink">Check your email</h2>
+            <p className="text-sm text-ink-muted">
+              If an account exists for <span className="text-ink font-medium">{email}</span>, we&apos;ve sent password reset instructions.
             </p>
             <Link href="/login" className="btn-glow inline-flex text-sm py-2.5 px-6">
               Back to Sign In
             </Link>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="glass-card p-8 space-y-5">
+          <form onSubmit={handleSubmit} className="glass-card p-7 space-y-5">
             {error && (
-              <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3 text-sm text-rose-300">
+              <div role="alert" className="bg-critical-tint border border-critical rounded-xl px-4 py-3 text-sm text-critical">
                 {error}
               </div>
             )}
 
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Email Address</label>
+            <div className="space-y-1.5">
+              <label htmlFor="forgot-email" className="block text-xs font-semibold text-ink-muted">
+                Email address
+              </label>
               <input
+                id="forgot-email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-ink text-sm focus:outline-none focus:border-info transition-colors"
               />
             </div>
 
@@ -91,9 +84,9 @@ export default function ForgotPasswordPage() {
           </form>
         )}
 
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-sm text-ink-muted">
           Remember your password?{" "}
-          <Link href="/login" className="text-blue-400 hover:text-blue-300 font-semibold transition-colors">
+          <Link href="/login" className="text-info hover:underline font-semibold">
             Sign in
           </Link>
         </p>

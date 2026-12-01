@@ -14,7 +14,7 @@ import {
   EarlyWarningAlert,
   SkillItem,
   CourseData,
-  DistrictIntelligence
+  DistrictIntelligence,
 } from "@/lib/intelligenceData";
 import EvidenceReasoningModal, { ReasoningChainData } from "@/components/EvidenceReasoningModal";
 import ScoreExplainerModal from "@/components/ScoreExplainerModal";
@@ -54,7 +54,6 @@ export default function Dashboard() {
     };
   }, []);
 
-  // Evidence Modal & Score Explainer Modal
   const [isEvidenceModalOpen, setIsEvidenceModalOpen] = useState(false);
   const [activeReasoningData, setActiveReasoningData] = useState<ReasoningChainData | undefined>(undefined);
   const [explainingCourse, setExplainingCourse] = useState<CourseData | null>(null);
@@ -85,7 +84,7 @@ export default function Dashboard() {
       recommendation: alert.recommendedAction,
       trainingImpact: `Affects ${alert.affectedDistricts.join(", ")} training centers.`,
       expectedOutcome: alert.expectedBenefit,
-      confidenceScore: alert.level === "CRITICAL" ? 95 : 88
+      confidenceScore: alert.level === "CRITICAL" ? 95 : 88,
     });
     setIsEvidenceModalOpen(true);
   };
@@ -93,66 +92,43 @@ export default function Dashboard() {
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-info-tint text-info border border-info">
-              EXECUTIVE COCKPIT
-            </span>
-            <span className="text-xs text-ink-faint">•</span>
-            <span className="text-xs text-positive font-mono flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-positive animate-pulse"></span>
-              Live Telemetry Active
-            </span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-black mt-1">
-            <span className="text-info">SkillBridge</span>{" "}
-            <span className="text-ink">Labour-Market Intelligence</span>
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            Labour-Market Executive Cockpit
           </h1>
-          <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
-            Real-time state skill health, regional demand-supply differential radar, and early warning action alerts.
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
+            State skill health, regional demand-supply radar, and early warning alerts across 36 districts.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap">
-          <Link
-            href="/policy-decisions"
-            className="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-muted bg-canvas border border-line hover:border-info hover:text-ink transition-all flex items-center gap-1.5"
-          >
-            <span className="inline-flex items-center gap-1.5"><Landmark className="w-3.5 h-3.5" /> Policy Decision Center</span>
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <Link href="/policy-decisions" className="btn-secondary text-xs">
+            <Landmark className="w-3.5 h-3.5" /> Policy Decision Center
           </Link>
-
           <Link href="/curriculum-advisor" className="btn-glow text-xs">
-            <span>+ AI Syllabus Audit</span>
+            + AI Syllabus Audit
           </Link>
         </div>
       </div>
 
-      {/* Top Status Bar with Time Period Filter */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-raised border border-line rounded-2xl px-5 py-3 text-xs">
-        <div className="flex items-center gap-3">
-          <span className="px-2.5 py-1 rounded-full bg-info-tint text-info font-mono font-semibold border border-info flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-info"></span>
-            State Coverage: Maharashtra (All 36 Districts)
-          </span>
-          <span className="text-ink-faint hidden sm:inline">•</span>
-          <span className="text-ink-muted font-medium">
-            Active Cohort: <strong className="text-ink font-mono">12,400</strong> Trainees
-          </span>
-          <span className="text-ink-faint hidden sm:inline">•</span>
-          <span className="text-ink-muted font-medium">
-            Average Modernized Placement: <strong className="text-positive font-mono">79.0%</strong>
-          </span>
+      {/* Period & Coverage Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-muted">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>Coverage: <strong className="text-ink">All 36 Districts</strong></span>
+          <span>Active cohort: <strong className="text-ink font-mono">12,400</strong> trainees</span>
+          <span>Modernized placement: <strong className="text-positive font-mono">79.0%</strong></span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-surface border border-line">
           {["Q1 2026", "Q2 2026", "Q3 2026", "Full Year"].map((period) => (
             <button
               key={period}
+              type="button"
               onClick={() => setTimePeriod(period)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
                 timePeriod === period
-                  ? "bg-brand-500 text-brand-50 shadow-sm"
+                  ? "bg-brand-500 text-brand-50"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
@@ -162,8 +138,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Fitonist KPI Cards Grid */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Unified Hairline KPI Strip */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line border border-line rounded-xl overflow-hidden bg-surface">
         <FitonistKpiCard
           label="Courses Tracked"
           value={totalCoursesTracked.toLocaleString()}
@@ -183,7 +159,7 @@ export default function Dashboard() {
         <FitonistKpiCard
           label="Verified Placement Rate"
           value="67.4%"
-          change="+15% Post-Modernization"
+          change="+15% post-revision"
           positive
           subtitle="Graduate employment rate"
           marker="target"
@@ -198,52 +174,36 @@ export default function Dashboard() {
         />
       </section>
 
-      {/* Market Pulse: gradient area chart */}
-      <section className="glass-card p-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-hero-mesh pointer-events-none" />
-        <div className="relative">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-            <div>
-              <h2 className="text-lg font-bold text-ink">
-                Market Demand &middot; Supply Radar{" "}
-                <span className="text-xs font-mono text-ink-faint ml-1">/ {timePeriod}</span>
-              </h2>
-              <p className="text-xs text-ink-muted">
-                Signature gradient tracks demand momentum versus trained supply capacity across deficit skill clusters.
-              </p>
-            </div>
-            <Link
-              href="/skill-matrix"
-              className="text-xs text-positive hover:text-info font-semibold flex items-center gap-1"
-            >
-              Skill Matrix →
-            </Link>
+      {/* Demand vs Supply Comparison */}
+      <section className="glass-card p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-bold text-ink">
+              Demand vs Trained Supply ({timePeriod})
+            </h2>
+            <p className="text-xs text-ink-muted">
+              Top competency clusters ordered by market demand score and net deficit.
+            </p>
           </div>
-          <AreaChart
-            labels={chartBars.map((b) => b.label)}
-            demand={chartBars.map((b) => b.demand)}
-            supply={chartBars.map((b) => b.supply)}
-          />
+          <Link href="/skill-matrix" className="text-xs text-info hover:underline font-semibold">
+            Full Skill Matrix →
+          </Link>
         </div>
+        <AreaChart
+          labels={chartBars.map((b) => b.label)}
+          demand={chartBars.map((b) => b.demand)}
+          supply={chartBars.map((b) => b.supply)}
+        />
       </section>
 
       {/* Main Grid: Top Skill Deficits vs Early Warning Radar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Top Skill Deficits (7 cols) */}
-        <div className="lg:col-span-7 space-y-4">
+        <div className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-bold text-ink flex items-center gap-2">
-                <Flame className="w-4 h-4 text-critical" /> Top Competency Deficits Radar
-              </h2>
-              <p className="text-xs text-ink-muted">
-                Demand score vs trained supply capacity across core technological and manufacturing disciplines.
-              </p>
-            </div>
-            <Link
-              href="/skill-matrix"
-              className="text-xs text-positive hover:text-info font-semibold flex items-center gap-1"
-            >
+            <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <Flame className="w-4 h-4 text-critical" /> Top Competency Deficits
+            </h2>
+            <Link href="/skill-matrix" className="text-xs text-info hover:underline font-semibold">
               Skill Matrix →
             </Link>
           </div>
@@ -260,7 +220,7 @@ export default function Dashboard() {
                   gap: gap.gap,
                   severity: gap.priority === "CRITICAL" ? "Critical" : gap.priority === "HIGH" ? "High" : "Medium",
                   growth_rate: gap.growthRate,
-                  target_roles: gap.targetRoles
+                  target_roles: gap.targetRoles,
                 }}
                 showRecommendation={false}
               />
@@ -268,48 +228,42 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Right Column: Early Warning System Alerts (5 cols) */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="glass-card p-5 border-critical">
-            <div className="flex items-center justify-between mb-3 border-b border-line pb-2">
-              <h3 className="text-sm font-bold text-ink flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-critical animate-ping"></span>
-                <span>Early Warning Alert Engine</span>
-              </h3>
-              <span className="text-[10px] font-mono text-ink-faint">Autonomous Radar</span>
+        {/* Early Warning System Alerts (flat hairline list inside single panel) */}
+        <div className="lg:col-span-5">
+          <div className="glass-card overflow-hidden">
+            <div className="px-5 py-3.5 border-b border-line flex items-center justify-between">
+              <h2 className="text-sm font-bold text-ink">Early Warning Alerts</h2>
+              <span className="text-xs font-mono text-ink-faint">{alerts.length} active</span>
             </div>
 
-            <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+            <div className="divide-y divide-line max-h-[500px] overflow-y-auto">
               {alerts.map((alert) => {
-                const isCrit = alert.level === "CRITICAL";
-                const isWarn = alert.level === "WARNING";
-                const isCurr = alert.level === "CURRICULUM ALERT";
-
+                const badgeCls =
+                  alert.level === "CRITICAL"
+                    ? "badge-critical"
+                    : alert.level === "WARNING" || alert.level === "CURRICULUM ALERT"
+                    ? "badge-update"
+                    : "badge-aligned";
                 return (
-                  <div
+                  <button
                     key={alert.id}
+                    type="button"
                     onClick={() => handleOpenAlertEvidence(alert)}
-                    className={`p-3.5 rounded-xl border text-xs cursor-pointer transition-all hover:scale-[1.01] ${
-                      isCrit
-                        ? "bg-critical-tint border-critical text-ink hover:border-critical"
-                        : isWarn
-                        ? "bg-warning-tint border-warning text-ink hover:border-warning"
-                        : isCurr
-                        ? "bg-warning-tint border-warning text-ink hover:border-warning"
-                        : "bg-canvas border-line text-ink hover:border-info"
-                    }`}
+                    className="w-full text-left px-5 py-3.5 hover:bg-raised transition-colors block space-y-1.5"
                   >
-                    <div className="flex items-center justify-between font-bold text-[11px] mb-1">
-                      <span className="uppercase font-mono tracking-wider text-ink-muted">{alert.level}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeCls}`}>
+                        {alert.level}
+                      </span>
                       <span className="font-mono text-[10px] text-ink-faint">{alert.timestamp}</span>
                     </div>
-                    <p className="text-xs font-bold text-ink mb-1">{alert.issue}</p>
-                    <p className="text-[11px] text-ink-muted line-clamp-2 leading-relaxed">{alert.recommendedAction}</p>
-                    <div className="mt-2 pt-1 border-t border-line flex items-center justify-between text-[10px] font-mono">
-                      <span className="text-ink-muted">{alert.affectedDistricts.join(", ")}</span>
-                      <span className="underline text-info">View Evidence →</span>
+                    <p className="text-xs font-bold text-ink">{alert.issue}</p>
+                    <p className="text-xs text-ink-muted line-clamp-2">{alert.recommendedAction}</p>
+                    <div className="flex items-center justify-between text-[11px] text-ink-faint pt-0.5">
+                      <span>{alert.affectedDistricts.join(", ")}</span>
+                      <span className="text-info font-medium">View evidence →</span>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -317,97 +271,68 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* Course Alignment Status Overview */}
-      <section className="glass-card p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b border-line pb-3">
+      {/* Course Alignment Table (replaces 6 clickable mini-cards) */}
+      <section className="glass-card overflow-hidden">
+        <div className="px-5 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-ink flex items-center gap-2">
-              <GraduationCap className="w-4 h-4" /> Course Modernization & Alignment Overview
+              <GraduationCap className="w-4 h-4" /> Course Modernization Overview
             </h2>
-            <p className="text-xs text-ink-muted">
-              State vocational tracks evaluated against 6-factor industry criteria.
-            </p>
+            <p className="text-xs text-ink-muted">Click any row to inspect the 6-factor score breakdown.</p>
           </div>
-          <Link href="/courses" className="text-xs text-positive hover:text-info font-semibold">
+          <Link href="/courses" className="text-xs text-info hover:underline font-semibold">
             View All 10 Courses →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {courses.slice(0, 6).map((c) => (
-            <div
-              key={c.id}
-              onClick={() => setExplainingCourse(c)}
-              className="bg-raised border border-line rounded-xl p-4 cursor-pointer hover:border-info transition-colors space-y-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-ink-faint">{c.code}</span>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                    c.decisionStatus === "ALIGNED"
-                      ? "badge-aligned"
-                      : c.decisionStatus === "UPDATE REQUIRED"
-                      ? "badge-update"
-                      : c.decisionStatus === "EMERGING / HIGH PRIORITY"
-                      ? "bg-info-tint text-info border-info"
-                      : "badge-critical"
-                  }`}
-                >
-                  {c.decisionStatus.split(" / ")[0]}
-                </span>
-              </div>
-              <h4 className="text-xs font-bold text-ink line-clamp-1">{c.name}</h4>
-              <div className="flex items-center justify-between text-[11px] font-mono border-t border-line pt-2 text-ink-muted">
-                <span>
-                  Score: <strong className="text-positive">{c.alignmentScore}%</strong>
-                </span>
-                <span className="text-ink-muted">Placement: {c.placementRate}%</span>
-              </div>
-              <div className="h-1 w-full rounded-full bg-canvas overflow-hidden">
-                <div className="bg-brand-500 h-full rounded-full" style={{ width: `${c.alignmentScore}%` }} />
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Regional District Training Matrix Preview */}
-      <section className="glass-card p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <div>
-            <h2 className="text-base font-bold text-ink flex items-center gap-2">
-              <Map className="w-4 h-4" /> Regional District Training & Quota Matrix
-            </h2>
-            <p className="text-xs text-ink-muted">
-              Decentralized quotas across 8 core Maharashtra industrial corridors.
-            </p>
-          </div>
-          <Link href="/district-plans" className="text-xs text-positive hover:text-info font-semibold">
-            Explore District Strategy →
           </Link>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-line text-ink-faint uppercase tracking-wider text-[10px]">
-                <th className="pb-3 font-bold">District Hub</th>
-                <th className="pb-3 font-bold">Anchor Sectors</th>
-                <th className="pb-3 font-bold text-center">Vacancies</th>
-                <th className="pb-3 font-bold text-center">Trainees</th>
-                <th className="pb-3 font-bold text-center">Placement</th>
-                <th className="pb-3 font-bold">Recommended Seat Intervention</th>
+              <tr className="border-b border-line text-ink-faint text-[11px]">
+                <th className="py-2.5 px-5 font-medium">Course</th>
+                <th className="py-2.5 px-3 font-medium text-right">Alignment</th>
+                <th className="py-2.5 px-3 font-medium text-right">Placement</th>
+                <th className="py-2.5 px-3 font-medium">Status</th>
+                <th className="py-2.5 px-5 font-medium text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
-              {districts.slice(0, 5).map((d) => (
-                <tr key={d.id} className="hover:bg-raised transition-colors">
-                  <td className="py-3 font-bold text-ink">{d.district}</td>
-                  <td className="py-3 text-ink-muted text-[11px]">{d.majorIndustries.slice(0, 2).join(", ")}</td>
-                  <td className="py-3 text-center font-mono font-bold text-info">{d.totalVacancies.toLocaleString()}</td>
-                  <td className="py-3 text-center font-mono text-ink-muted">{d.activeTrainees.toLocaleString()}</td>
-                  <td className="py-3 text-center font-mono font-bold text-positive">{d.placementRate}</td>
-                  <td className="py-3 text-ink-muted text-[11px]">{d.recommendedSeatAdjustment}</td>
+              {courses.slice(0, 6).map((c) => (
+                <tr key={c.id} className="hover:bg-raised transition-colors">
+                  <td className="py-3 px-5">
+                    <span className="font-semibold text-ink">{c.name}</span>
+                    <span className="text-[11px] font-mono text-ink-faint ml-2">{c.code}</span>
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums font-bold text-ink">
+                    {c.alignmentScore}%
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-ink-muted">
+                    {c.placementRate}%
+                  </td>
+                  <td className="py-3 px-3">
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                        c.decisionStatus === "ALIGNED"
+                          ? "badge-aligned"
+                          : c.decisionStatus === "UPDATE REQUIRED"
+                          ? "badge-update"
+                          : c.decisionStatus === "EMERGING / HIGH PRIORITY"
+                          ? "bg-info-tint text-info border-info"
+                          : "badge-critical"
+                      }`}
+                    >
+                      {c.decisionStatus.split(" / ")[0]}
+                    </span>
+                  </td>
+                  <td className="py-3 px-5 text-right">
+                    <button
+                      type="button"
+                      onClick={() => setExplainingCourse(c)}
+                      className="text-xs font-semibold text-info hover:underline"
+                    >
+                      Score breakdown
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -415,14 +340,59 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* Evidence Reasoning Modal */}
+      {/* Regional District Training Matrix Preview */}
+      <section className="glass-card overflow-hidden">
+        <div className="px-5 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <Map className="w-4 h-4" /> Regional District Quota Matrix
+            </h2>
+            <p className="text-xs text-ink-muted">Decentralized quotas across Maharashtra industrial corridors.</p>
+          </div>
+          <Link href="/district-plans" className="text-xs text-info hover:underline font-semibold">
+            Explore District Strategy →
+          </Link>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead>
+              <tr className="border-b border-line text-ink-faint text-[11px]">
+                <th className="py-2.5 px-5 font-medium">District Hub</th>
+                <th className="py-2.5 px-3 font-medium">Anchor Sectors</th>
+                <th className="py-2.5 px-3 font-medium text-right">Vacancies</th>
+                <th className="py-2.5 px-3 font-medium text-right">Trainees</th>
+                <th className="py-2.5 px-3 font-medium text-right">Placement</th>
+                <th className="py-2.5 px-5 font-medium">Recommended Intervention</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {districts.slice(0, 4).map((d) => (
+                <tr key={d.id} className="hover:bg-raised transition-colors">
+                  <td className="py-3 px-5 font-semibold text-ink">{d.district}</td>
+                  <td className="py-3 px-3 text-ink-muted">{d.majorIndustries.slice(0, 2).join(", ")}</td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-info font-semibold">
+                    {d.totalVacancies.toLocaleString()}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-ink-muted">
+                    {d.activeTrainees.toLocaleString()}
+                  </td>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-positive">
+                    {d.placementRate}
+                  </td>
+                  <td className="py-3 px-5 text-ink-muted">{d.recommendedSeatAdjustment}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <EvidenceReasoningModal
         isOpen={isEvidenceModalOpen}
         onClose={() => setIsEvidenceModalOpen(false)}
         data={activeReasoningData}
       />
-
-      {/* Score Explainer Modal */}
       <ScoreExplainerModal
         course={explainingCourse}
         onClose={() => setExplainingCourse(null)}

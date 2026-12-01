@@ -13,13 +13,12 @@ body {
   --panel: var(--sb-surface);
   --panel-soft: var(--sb-surface-raised);
   --hairline: var(--sb-hairline);
-  --navbar: rgba(20, 20, 20, 0.94);
+  --navbar: rgba(10, 10, 10, 0.92);
   --input-autofill-bg: var(--sb-surface);
   --input-autofill-text: var(--sb-ink);
   --chart-grid: var(--sb-hairline);
   --primary: var(--sb-brand);
   --primary-hover: var(--sb-brand-hover);
-  --fit-gradient: var(--sb-fit-gradient);
 }
 
 html[data-theme="light"] {
@@ -28,13 +27,12 @@ html[data-theme="light"] {
   --panel: var(--sb-surface);
   --panel-soft: var(--sb-surface-raised);
   --hairline: var(--sb-hairline);
-  --navbar: rgba(248, 250, 252, 0.94);
+  --navbar: rgba(255, 255, 255, 0.92);
   --input-autofill-bg: var(--sb-surface);
   --input-autofill-text: var(--sb-ink);
   --chart-grid: var(--sb-hairline);
   --primary: var(--sb-brand);
   --primary-hover: var(--sb-brand-hover);
-  --fit-gradient: var(--sb-fit-gradient);
   color-scheme: light;
 }
 
@@ -48,18 +46,20 @@ body {
   min-height: 100vh;
 }
 
-/* Custom Card styling */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monochrome hairline surface */
 .glass-card {
   background: var(--panel);
   border: 1px solid var(--hairline);
-  border-radius: 1rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease;
 }
 
 .glass-card:hover {
-  border-color: color-mix(in srgb, var(--sb-brand) 45%, var(--hairline));
-  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.18);
+  border-color: color-mix(in srgb, var(--foreground) 18%, var(--hairline));
 }
 
 .glass-card-interactive {
@@ -67,86 +67,49 @@ body {
 }
 
 .glass-card-interactive:hover {
-  transform: translateY(-2px);
+  border-color: var(--sb-cta);
 }
 
-/* Primary action button (deep-teal CTA) */
+/* Primary action button (SkillBridge Blue CTA) */
 .btn-glow {
   background: var(--sb-cta-bg);
   color: var(--sb-cta-text);
   font-weight: 600;
-  padding: 0.65rem 1.4rem;
-  border-radius: 0.65rem;
-  box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--sb-cta-bg) 60%, transparent);
-  transition: all 0.2s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .btn-glow:hover {
   background: var(--sb-cta-bg-hover);
-  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  background: var(--panel);
   color: var(--foreground);
-  border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
-  padding: 0.65rem 1.25rem;
-  border-radius: 0.65rem;
+  border: 1px solid var(--hairline);
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .btn-secondary:hover {
-  background: color-mix(in srgb, var(--foreground) 16%, transparent);
-  border-color: color-mix(in srgb, var(--foreground) 30%, transparent);
-}
-
-/* Brand-accent gradient text */
-.text-fit-gradient {
-  background: var(--sb-fit-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.btn-fit {
-  background: var(--sb-fit-bg);
-  color: var(--sb-fit-text);
-  font-weight: 800;
-  padding: 0.65rem 1.4rem;
-  border-radius: 0.75rem;
-  box-shadow: 0 8px 24px -8px color-mix(in srgb, var(--sb-fit-bg) 45%, transparent);
-  transition: all 0.2s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.btn-fit:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
-}
-
-.bar-fit {
-  background: var(--sb-fit-gradient);
+  background: var(--panel-soft);
+  border-color: color-mix(in srgb, var(--foreground) 22%, var(--hairline));
 }
 
 .ring-fit {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--sb-cta) 22%, transparent), 0 10px 40px -12px color-mix(in srgb, var(--sb-cta) 28%, transparent);
+  border-color: var(--sb-cta);
 }
 
-/* =========================================================
-     Status badges — Makeover_Spec Section 3a.
-     Charcoal text + 4px colored dot + tinted bg + colored border.
-     Neutral: no dot.
-     ========================================================= */
+/* Status badges — status color + label text */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -160,20 +123,10 @@ body {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.status-badge .badge-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
 .status-healthy {
   background: var(--status-healthy-bg);
   color: var(--status-text);
   border-color: var(--status-healthy-border);
-}
-.status-healthy .badge-dot {
-  background: var(--status-healthy-dot);
 }
 
 .status-warning {
@@ -181,17 +134,11 @@ body {
   color: var(--status-text);
   border-color: var(--status-warning-border);
 }
-.status-warning .badge-dot {
-  background: var(--status-warning-dot);
-}
 
 .status-critical {
   background: var(--status-critical-bg);
   color: var(--status-text);
   border-color: var(--status-critical-border);
-}
-.status-critical .badge-dot {
-  background: var(--status-critical-dot);
 }
 
 .status-neutral {
@@ -199,140 +146,58 @@ body {
   color: var(--status-text);
   border-color: var(--status-neutral-border);
 }
-.status-neutral .badge-dot {
-  display: none;
+
+/* Status pill aliases */
+.badge-aligned,
+.badge-update,
+.badge-critical,
+.badge-oversupplied {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+}
+.badge-aligned {
+  background: var(--status-healthy-bg);
+  color: var(--status-text);
+  border-color: var(--status-healthy-border);
+}
+.badge-update {
+  background: var(--status-warning-bg);
+  color: var(--status-text);
+  border-color: var(--status-warning-border);
+}
+.badge-critical {
+  background: var(--status-critical-bg);
+  color: var(--status-text);
+  border-color: var(--status-critical-border);
+}
+.badge-oversupplied {
+  background: var(--status-neutral-bg);
+  color: var(--status-text);
+  border-color: var(--status-neutral-border);
 }
 
-/* Legacy aliases — re-mapped to Section 3a roles */
-.badge-aligned     { composes: status-healthy; }
-.badge-update      { composes: status-warning; }
-.badge-critical    { composes: status-critical; }
-.badge-oversupplied { composes: status-neutral; }
-
-/* =========================================================
-    LIGHT MODE ("light theme") utility remaps.
-    Flips the app's fixed dark-neutral palette into light values,
-    so content surfaces, borders, and gray text adapt across all
-    pages without per-component edits. Branded grays like the
-    navy/teal fit accents, badges, and rose/amber alert chips are
-    intentionally left alone (they read well on both themes).
-    ========================================================= */
-html[data-theme="light"] .text-white,
-html[data-theme="light"] .hover\:text-white {
-  color: #0f172a !important;
+/* Accessible focus ring & reduced-motion floor */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--sb-cta);
+  outline-offset: 2px;
 }
 
-html[data-theme="light"] .text-slate-100 { color: #0f172a; }
-html[data-theme="light"] .text-slate-200 { color: #1e293b; }
-html[data-theme="light"] .text-slate-300 { color: #334155; }
-html[data-theme="light"] .text-slate-400 { color: #526078; }
-html[data-theme="light"] .text-slate-500 { color: #667085; }
-html[data-theme="light"] .text-slate-600 { color: #475569; }
-
-html[data-theme="light"] .bg-slate-950,
-html[data-theme="light"] .bg-slate-950\/95,
-html[data-theme="light"] .bg-slate-950\/90,
-html[data-theme="light"] .bg-slate-950\/80,
-html[data-theme="light"] .bg-slate-950\/70 {
-  background-color: #f8fafc;
+::selection {
+  background: color-mix(in srgb, var(--sb-cta) 22%, transparent);
 }
 
-html[data-theme="light"] .bg-slate-900,
-html[data-theme="light"] .bg-slate-900\/80,
-html[data-theme="light"] .bg-slate-900\/70,
-html[data-theme="light"] .bg-slate-900\/60,
-html[data-theme="light"] .bg-slate-900\/50 {
-  background-color: #eef2f7;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-html[data-theme="light"] .bg-slate-850,
-html[data-theme="light"] .bg-slate-800,
-html[data-theme="light"] .bg-slate-800\/80,
-html[data-theme="light"] .bg-slate-800\/50 {
-  background-color: #e2e8f0;
-}
-
-html[data-theme="light"] .hover\:bg-slate-900,
-html[data-theme="light"] .hover\:bg-slate-900\/60,
-html[data-theme="light"] .hover\:bg-slate-850,
-html[data-theme="light"] .hover\:bg-slate-800,
-html[data-theme="light"] .hover\:bg-slate-800\/50 {
-  background-color: #dce4f0;
-}
-
-html[data-theme="light"] .border-slate-900 { border-color: #ccd6e4; }
-html[data-theme="light"] .border-slate-800,
-html[data-theme="light"] .border-slate-800\/90,
-html[data-theme="light"] .border-slate-800\/80,
-html[data-theme="light"] .border-slate-800\/60 {
-  border-color: #ccd6e4;
-}
-html[data-theme="light"] .border-slate-700,
-html[data-theme="light"] .border-slate-700\/80 {
-  border-color: #d3dce8;
-}
-
-html[data-theme="light"] .divide-slate-800,
-html[data-theme="light"] .divide-slate-800\/60 {
-  border-color: #ccd6e4;
-}
-
-html[data-theme="light"] .bg-fit-surface\/80 {
-  background-color: rgba(248, 250, 252, 0.82);
-}
-
-/* =========================================================
-    LIGHT MODE: accent text + colored chip remaps (BUG-021).
-    300/400-level accent text flips to 700-level shades so it
-    clears contrast on light glass surfaces; the dark colored-
-    950/900 chip backgrounds become light tinted panels; the
-    navy/teal accents and gradient text darken too.
-    ========================================================= */
-html[data-theme="light"] .text-amber-300,
-html[data-theme="light"] .text-amber-400,
-html[data-theme="light"] .text-yellow-400 { color: #b45309; }
-html[data-theme="light"] .text-blue-300,
-html[data-theme="light"] .text-blue-400,
-html[data-theme="light"] .text-blue-500 { color: #1d4ed8; }
-html[data-theme="light"] .text-cyan-300,
-html[data-theme="light"] .text-cyan-400 { color: #0e7490; }
-html[data-theme="light"] .text-emerald-300,
-html[data-theme="light"] .text-emerald-300\/80,
-html[data-theme="light"] .text-emerald-400 { color: #047857; }
-html[data-theme="light"] .text-indigo-300,
-html[data-theme="light"] .text-indigo-400 { color: #4338ca; }
-html[data-theme="light"] .text-purple-300,
-html[data-theme="light"] .text-purple-400 { color: #7e22ce; }
-html[data-theme="light"] .text-rose-300,
-html[data-theme="light"] .text-rose-400,
-html[data-theme="light"] .text-rose-500 { color: #be123c; }
-html[data-theme="light"] .text-fit-cyan { color: #0e7490; }
-html[data-theme="light"] .text-fit-emerald { color: #047857; }
-html[data-theme="light"] .text-fit-lime { color: #4d7c0f; }
-
-html[data-theme="light"] [class*="bg-amber-900"],
-html[data-theme="light"] [class*="bg-amber-950/"] { background-color: rgba(245, 158, 11, 0.14); }
-html[data-theme="light"] [class*="bg-blue-900"],
-html[data-theme="light"] [class*="bg-blue-950/"],
-html[data-theme="light"] .bg-blue-950 { background-color: rgba(59, 130, 246, 0.12); }
-html[data-theme="light"] [class*="bg-cyan-950/"] { background-color: rgba(6, 182, 212, 0.12); }
-html[data-theme="light"] [class*="bg-emerald-950/"] { background-color: rgba(16, 185, 129, 0.12); }
-html[data-theme="light"] [class*="bg-indigo-950/"] { background-color: rgba(99, 102, 241, 0.12); }
-html[data-theme="light"] [class*="bg-purple-950/"] { background-color: rgba(168, 85, 247, 0.12); }
-html[data-theme="light"] [class*="bg-rose-900"],
-html[data-theme="light"] [class*="bg-rose-950/"] { background-color: rgba(244, 63, 94, 0.12); }
-html[data-theme="light"] [class*="bg-yellow-950/"] { background-color: rgba(234, 179, 8, 0.14); }
-
-/* gradient brand text flips to a darker palette on light surfaces */
-html[data-theme="light"] .text-fit-gradient {
-  background: var(--sb-fit-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-/* Modern clean scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -343,7 +208,7 @@ html[data-theme="light"] .text-fit-gradient {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--foreground) 22%, transparent);
+  background: color-mix(in srgb, var(--foreground) 20%, transparent);
   border-radius: 4px;
 }
 
@@ -351,7 +216,7 @@ html[data-theme="light"] .text-fit-gradient {
   background: color-mix(in srgb, var(--foreground) 35%, transparent);
 }
 
-/* Fix browser autofill white background on inputs */
+/* Browser autofill surface override */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,

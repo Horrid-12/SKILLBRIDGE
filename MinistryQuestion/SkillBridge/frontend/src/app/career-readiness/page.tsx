@@ -130,12 +130,12 @@ function ReadinessRing({ percent }: { percent: number }) {
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           strokeLinecap="round"
-          className="transition-all duration-700 ease-out"
+          className="transition-[stroke-dashoffset] duration-700 ease-out"
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-3xl font-black" style={{ color }}>{percent}%</span>
-        <span className="text-[10px] text-ink-faint uppercase tracking-wider">Ready</span>
+        <span className="text-[10px] text-ink-faint font-semibold">Ready</span>
       </div>
     </div>
   );
@@ -269,7 +269,7 @@ function CareerReadinessInner() {
     <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
       <div className="text-center space-y-3">
-        <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-positive-tint text-positive border border-positive uppercase tracking-widest">
+        <span className="text-xs font-mono font-bold px-3 py-1 rounded-full bg-positive-tint text-positive border border-positive font-semibold">
           Student Dashboard
         </span>
         <h1 className="text-3xl sm:text-4xl font-black text-ink">
@@ -294,7 +294,7 @@ function CareerReadinessInner() {
             <button
               key={r.id}
               onClick={() => { setSelectedRegion(r.id); setSelectedCompanies(new Set()); }}
-              className={`p-4 rounded-xl border text-center transition-all ${
+              className={`p-4 rounded-xl border text-center transition-colors ${
                 selectedRegion === r.id
                   ? "bg-info-tint border-info shadow-lg"
                   : "bg-canvas border-line hover:border-info hover:bg-raised"
@@ -330,7 +330,7 @@ function CareerReadinessInner() {
                     else next.add(c.name);
                     setSelectedCompanies(next);
                   }}
-                  className={`p-4 rounded-xl border text-left transition-all ${
+                  className={`p-4 rounded-xl border text-left transition-colors ${
                     isSelected
                       ? "bg-info-tint border-info shadow-lg"
                       : "bg-canvas border-line hover:border-info"
@@ -398,7 +398,7 @@ function CareerReadinessInner() {
           )}
 
           <div>
-            <label htmlFor="skill-add" className="block text-[11px] font-semibold text-ink-muted uppercase tracking-wider mb-1.5">
+            <label htmlFor="skill-add" className="block text-[11px] font-semibold text-ink-muted font-semibold mb-1.5">
               Add Skills
             </label>
             <input
@@ -406,7 +406,7 @@ function CareerReadinessInner() {
               type="text"
               value={skillSearch}
               onChange={(e) => setSkillSearch(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl bg-canvas border border-line text-ink text-sm placeholder:text-ink-faint focus:outline-none focus:border-info focus:ring-1 focus:ring-info transition-all"
+              className="w-full px-4 py-3 rounded-xl bg-canvas border border-line text-ink text-sm placeholder:text-ink-faint focus:outline-none focus:border-info focus:ring-1 focus:ring-info transition-colors"
             />
           </div>
 
@@ -415,7 +415,7 @@ function CareerReadinessInner() {
               <button
                 key={s}
                 onClick={() => { const next = new Set(mySkills); next.add(s); setMySkills(next); setSkillSearch(""); }}
-                className="px-3 py-2 rounded-lg bg-canvas border border-line text-xs font-medium text-ink-muted hover:bg-raised hover:text-ink hover:border-info transition-all text-left"
+                className="px-3 py-2 rounded-lg bg-canvas border border-line text-xs font-medium text-ink-muted hover:bg-raised hover:text-ink hover:border-info transition-colors text-left"
               >
                 + {s}
               </button>
@@ -512,7 +512,7 @@ function CareerReadinessInner() {
           )}
 
           <div className="flex items-center justify-center gap-3 pt-4">
-            <button onClick={persistProfile} className={`text-sm py-3 px-6 rounded-xl font-semibold transition-all ${
+            <button onClick={persistProfile} className={`text-sm py-3 px-6 rounded-xl font-semibold transition-colors ${
               saved
                 ? "bg-positive-tint text-positive border border-positive"
                 : "btn-secondary"

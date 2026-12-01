@@ -29,10 +29,10 @@ export default function LoginPage() {
       if (result.success) {
         router.push("/");
       } else {
-        setError(result.error || "Login failed");
+        setError(result.error || "Invalid email or password. Check your details and try again.");
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("Unable to reach sign-in service. Check your connection and try again.");
     } finally {
       setLoading(false);
     }
@@ -46,10 +46,10 @@ export default function LoginPage() {
       if (result.success) {
         router.push("/");
       } else {
-        setError(result.error || "Google sign-in failed");
+        setError(result.error || "Google sign-in could not be completed. Try again or use email.");
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("Unable to reach Google sign-in. Try signing in with email and password.");
     } finally {
       setLoading(false);
     }
@@ -57,59 +57,58 @@ export default function LoginPage() {
 
   return (
     <main className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md space-y-8">
+      <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-600 to-cyan-400 p-[1px]">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <svg className="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-            </div>
-            <span className="text-xl font-black text-white">Skill<span className="text-blue-500">Bridge</span></span>
-          </Link>
-          <h1 className="text-2xl font-bold text-white">Welcome back</h1>
-          <p className="text-sm text-slate-400 mt-1">Sign in to access your career dashboard</p>
+          <h1 className="text-2xl font-bold text-ink">Sign in to SkillBridge</h1>
+          <p className="text-sm text-ink-muted mt-1">Access your career readiness score and saved courses</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="glass-card p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="glass-card p-7 space-y-5">
           {error && (
-            <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3 text-sm text-rose-300">
+            <div role="alert" className="bg-critical-tint border border-critical rounded-xl px-4 py-3 text-sm text-critical">
               {error}
             </div>
           )}
 
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Email</label>
+          <div className="space-y-1.5">
+            <label htmlFor="login-email" className="block text-xs font-semibold text-ink-muted">
+              Email address
+            </label>
             <input
+              id="login-email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-ink text-sm focus:outline-none focus:border-info transition-colors"
             />
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Password</label>
-              <Link href="/forgot-password" className="text-xs text-blue-400 hover:text-blue-300 transition-colors">
+              <label htmlFor="login-password" className="text-xs font-semibold text-ink-muted">
+                Password
+              </label>
+              <Link href="/forgot-password" className="text-xs text-info hover:underline">
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
               <input
+                id="login-password"
                 type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white text-sm placeholder:text-slate-600 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all pr-12"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-line text-ink text-sm focus:outline-none focus:border-info transition-colors pr-14"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 text-xs"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-faint hover:text-ink text-xs font-medium px-1 py-0.5"
               >
                 {showPassword ? "Hide" : "Show"}
               </button>
@@ -126,10 +125,10 @@ export default function LoginPage() {
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-800" />
+              <div className="w-full border-t border-line" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-slate-900 px-3 text-slate-500">or continue with</span>
+              <span className="bg-surface px-3 text-ink-faint">or continue with</span>
             </div>
           </div>
 
@@ -137,9 +136,9 @@ export default function LoginPage() {
             type="button"
             onClick={handleGoogle}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl bg-white text-gray-700 text-sm font-semibold hover:bg-gray-50 transition-colors disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-3 px-4 py-2.5 rounded-xl bg-canvas border border-line text-ink text-sm font-semibold hover:bg-raised transition-colors disabled:opacity-50"
           >
-            <svg className="w-5 h-5" viewBox="0 0 24 24">
+            <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
               <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
               <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
@@ -149,9 +148,9 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="text-center text-sm text-slate-400">
+        <p className="text-center text-sm text-ink-muted">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-blue-400 hover:text-blue-300 font-semibold transition-colors">
+          <Link href="/register" className="text-info hover:underline font-semibold">
             Create one
           </Link>
         </p>

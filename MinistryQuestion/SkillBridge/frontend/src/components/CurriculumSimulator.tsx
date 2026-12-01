@@ -19,31 +19,28 @@ interface CurriculumSimulatorProps {
 
 export default function CurriculumSimulator({
   skillGaps,
-  defaultSkillId
+  defaultSkillId,
 }: CurriculumSimulatorProps) {
   const skillsList: SkillItem[] =
     skillGaps && skillGaps.length > 0 ? skillGaps : SKILL_INTELLIGENCE_DATA;
 
-  // 9 Policy Parameters (Requirement #6)
+  // 9 Policy Parameters
   const [selectedSkillId, setSelectedSkillId] = useState<number>(defaultSkillId || skillsList[0].id);
-  const [trainingSeats, setTrainingSeats] = useState<number>(300); // Seats added
+  const [trainingSeats, setTrainingSeats] = useState<number>(300);
   const [courseDurationMonths, setCourseDurationMonths] = useState<number>(6);
   const [additionalTrainers, setAdditionalTrainers] = useState<number>(12);
   const [trainerSkillLevel, setTrainerSkillLevel] = useState<"Certified Faculty" | "Master Industry Practitioner">("Certified Faculty");
   const [equipmentInvestmentLakhs, setEquipmentInvestmentLakhs] = useState<number>(15);
   const [mandateModernCurriculum, setMandateModernCurriculum] = useState<boolean>(true);
   const [launchNewCourse, setLaunchNewCourse] = useState<boolean>(true);
-  const [retireOversuppliedSeats, setRetireOversuppliedSeats] = useState<number>(250); // basic typing cut
+  const [retireOversuppliedSeats, setRetireOversuppliedSeats] = useState<number>(250);
   const [selectedDistrict, setSelectedDistrict] = useState<string>("Pune Hub");
-
-  // Output State
-  const [isSimulated, setIsSimulated] = useState<boolean>(true);
 
   const currentSkill = skillsList.find((s) => s.id === selectedSkillId) || skillsList[0];
 
   // Computational Math Model
   const districtFactor = DISTRICT_FACTORS[selectedDistrict] ?? DISTRICT_FACTORS["Pune Hub"];
-  const baseDeficit = currentSkill.gap; // e.g. 54
+  const baseDeficit = currentSkill.gap;
   const seatImpact = (trainingSeats / 50) * 4.2 * districtFactor.seatEfficiency;
   const trainerBonus = additionalTrainers * 0.9;
   const equipmentBonus = (equipmentInvestmentLakhs / 5) * 1.8;
@@ -53,7 +50,7 @@ export default function CurriculumSimulator({
   const totalSupplyBoost = Math.round(seatImpact + trainerBonus + equipmentBonus + modernBonus + newCourseBonus + durationBoost);
 
   const projectedGap = Math.max(4, Math.round(baseDeficit - totalSupplyBoost * 0.7));
-  const gapReductionPercent = Math.min(92, Math.round(((baseDeficit - projectedGap) / (baseDeficit || 1)) * 100));
+  const gapReductionPercent = Math.min(92, Math.round(((baseDeficit - projectedGap) / (Math.abs(baseDeficit) || 1)) * 100));
 
   // Placement calculation
   const baselinePlacement = 67;
@@ -82,25 +79,29 @@ export default function CurriculumSimulator({
   const annualGraduateIncomeGeneratedCr = ((estimatedPlacedCandidates * currentSkill.salaryNum) / 100).toFixed(2);
   const calculatedROI = ((parseFloat(annualGraduateIncomeGeneratedCr) * 100) / (netStateCostLakhs || 1)).toFixed(1);
 
+  const formatSignedPercent = (val: number) => `${val > 0 ? "+" : ""}${val}%`;
+
   return (
-    <div className="glass-card p-6 border-blue-500/40 relative overflow-hidden space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+    <div className="glass-card p-6 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-blue-500/20 text-blue-400"><Zap className="w-4 h-4" /></span>
-            <span className="text-xs font-mono font-bold text-blue-300 uppercase tracking-widest">
+            <span className="p-1.5 rounded-lg bg-info-tint text-info border border-info">
+              <Zap className="w-4 h-4" />
+            </span>
+            <span className="text-xs font-mono font-bold text-info font-semibold">
               WHAT-IF POLICY SIMULATOR v2.4
             </span>
           </div>
-          <h3 className="text-xl font-black text-white mt-0.5">
-            Multi-Parameter Policy Forecasting & Budget Rebalancing Engine
+          <h3 className="text-xl font-black text-ink mt-1">
+            Multi-Parameter Policy Forecasting &amp; Budget Rebalancing Engine
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Dynamically adjust 9 policy levers to model deficit reduction, placement rates, employer satisfaction, and economic ROI.
           </p>
         </div>
 
-        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1 rounded-lg self-start sm:self-auto">
+        <span className="text-[10px] font-mono text-positive bg-positive-tint border border-positive px-3 py-1 rounded-lg self-start sm:self-auto">
           Projected / Simulated Outcomes
         </span>
       </div>
@@ -109,54 +110,54 @@ export default function CurriculumSimulator({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: 9 Policy Levers */}
         <div className="lg:col-span-6 space-y-4">
-          <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
-            1. Configure Policy Levers & Investment Inputs
+          <h4 className="text-xs font-bold text-ink-muted font-semibold">
+            1. Configure Policy Levers &amp; Investment Inputs
           </h4>
 
-          {/* 1. Target Deficit Skill */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">
+            <label htmlFor="sim-skill" className="block text-[11px] font-bold text-ink-faint uppercase mb-1">
               Target Competency Deficit
             </label>
             <select
+              id="sim-skill"
               value={selectedSkillId}
               onChange={(e) => setSelectedSkillId(Number(e.target.value))}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
+              className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-info font-medium"
             >
               {skillsList.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.skill} (Current Gap: +{s.gap}% | Demand: {s.demandScore})
+                  {s.skill} (Current Gap: {formatSignedPercent(s.gap)} | Demand: {s.demandScore})
                 </option>
               ))}
             </select>
           </div>
 
-          {/* 2. District Allocation */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">
+            <label htmlFor="sim-district" className="block text-[11px] font-bold text-ink-faint uppercase mb-1">
               Target District / Regional Corridor
             </label>
             <select
+              id="sim-district"
               value={selectedDistrict}
               onChange={(e) => setSelectedDistrict(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
+              className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-info font-medium"
             >
-              <option value="Pune Hub">Pune Technology & Auto Corridor</option>
-              <option value="Mumbai Metropolitan">Mumbai BFSI & Cloud Corridor</option>
-              <option value="Nagpur MIHAN">Nagpur MIHAN & Logistics Hub</option>
+              <option value="Pune Hub">Pune Technology &amp; Auto Corridor</option>
+              <option value="Mumbai Metropolitan">Mumbai BFSI &amp; Cloud Corridor</option>
+              <option value="Nagpur MIHAN">Nagpur MIHAN &amp; Logistics Hub</option>
               <option value="Nashik Industrial">Nashik Smart Manufacturing Zone</option>
             </select>
           </div>
 
-          {/* 3. Program Duration */}
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase mb-1">
+            <label htmlFor="sim-duration" className="block text-[11px] font-bold text-ink-faint uppercase mb-1">
               Program Duration / Time-to-Market
             </label>
             <select
+              id="sim-duration"
               value={courseDurationMonths}
               onChange={(e) => setCourseDurationMonths(Number(e.target.value))}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500 font-medium"
+              className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-info font-medium"
             >
               <option value={6}>6 Months — Accelerated Rapid Upskilling</option>
               <option value={9}>9 Months — Standard Industry-Drive Cohort</option>
@@ -164,187 +165,199 @@ export default function CurriculumSimulator({
             </select>
           </div>
 
+          <div>
+            <label htmlFor="sim-trainer-level" className="block text-[11px] font-bold text-ink-faint uppercase mb-1">
+              Instructor Qualification Tier
+            </label>
+            <select
+              id="sim-trainer-level"
+              value={trainerSkillLevel}
+              onChange={(e) => setTrainerSkillLevel(e.target.value as "Certified Faculty" | "Master Industry Practitioner")}
+              className="w-full bg-canvas border border-line rounded-xl px-3 py-2 text-xs text-ink focus:outline-none focus:border-info font-medium"
+            >
+              <option value="Certified Faculty">Certified Polytechnic Faculty</option>
+              <option value="Master Industry Practitioner">Master Industry Practitioner</option>
+            </select>
+          </div>
+
           {/* Sliders: Seats & Trainers */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Additional Seats */}
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1.5">
+            <div className="bg-canvas p-3 rounded-xl border border-line space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400 font-medium">Training Intake</span>
-                <strong className="text-blue-400 font-mono">+{trainingSeats} Seats</strong>
+                <label htmlFor="sim-seats" className="text-ink-muted font-medium">Training Intake</label>
+                <strong className="text-info font-mono">+{trainingSeats} Seats</strong>
               </div>
               <input
+                id="sim-seats"
                 type="range"
                 min="50"
                 max="800"
                 step="50"
                 value={trainingSeats}
                 onChange={(e) => setTrainingSeats(Number(e.target.value))}
-                className="w-full accent-blue-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                className="w-full accent-[var(--sb-cta)] h-1.5 bg-raised rounded-lg cursor-pointer"
               />
             </div>
 
-            {/* Trainers Added */}
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1.5">
+            <div className="bg-canvas p-3 rounded-xl border border-line space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400 font-medium">Faculty Upskilling</span>
-                <strong className="text-emerald-400 font-mono">+{additionalTrainers} Trainers</strong>
+                <label htmlFor="sim-trainers" className="text-ink-muted font-medium">Faculty Upskilling</label>
+                <strong className="text-positive font-mono">+{additionalTrainers} Trainers</strong>
               </div>
               <input
+                id="sim-trainers"
                 type="range"
                 min="2"
                 max="30"
                 step="2"
                 value={additionalTrainers}
                 onChange={(e) => setAdditionalTrainers(Number(e.target.value))}
-                className="w-full accent-emerald-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                className="w-full accent-[var(--sb-positive)] h-1.5 bg-raised rounded-lg cursor-pointer"
               />
             </div>
           </div>
 
           {/* Sliders: Lab Capex & Seat Cuts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Lab Investment */}
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1.5">
+            <div className="bg-canvas p-3 rounded-xl border border-line space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400 font-medium">Lab Sandbox Capex</span>
-                <strong className="text-purple-400 font-mono">₹{equipmentInvestmentLakhs} Lakhs</strong>
+                <label htmlFor="sim-capex" className="text-ink-muted font-medium">Lab Sandbox Capex</label>
+                <strong className="text-info font-mono">₹{equipmentInvestmentLakhs} Lakhs</strong>
               </div>
               <input
+                id="sim-capex"
                 type="range"
                 min="0"
                 max="40"
                 step="5"
                 value={equipmentInvestmentLakhs}
                 onChange={(e) => setEquipmentInvestmentLakhs(Number(e.target.value))}
-                className="w-full accent-purple-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                className="w-full accent-[var(--sb-brand)] h-1.5 bg-raised rounded-lg cursor-pointer"
               />
             </div>
 
-            {/* Retire Oversupplied Seats */}
-            <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1.5">
+            <div className="bg-canvas p-3 rounded-xl border border-line space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="text-slate-400 font-medium">Cut Legacy Seats</span>
-                <strong className="text-rose-400 font-mono">-{retireOversuppliedSeats} Seats</strong>
+                <label htmlFor="sim-cut" className="text-ink-muted font-medium">Cut Legacy Seats</label>
+                <strong className="text-critical font-mono">-{retireOversuppliedSeats} Seats</strong>
               </div>
               <input
+                id="sim-cut"
                 type="range"
                 min="0"
                 max="600"
                 step="50"
                 value={retireOversuppliedSeats}
                 onChange={(e) => setRetireOversuppliedSeats(Number(e.target.value))}
-                className="w-full accent-rose-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+                className="w-full accent-[var(--sb-critical)] h-1.5 bg-raised rounded-lg cursor-pointer"
               />
             </div>
           </div>
 
           {/* Toggles: Modernize & New Course */}
           <div className="space-y-2 pt-1">
-            <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between">
+            <label htmlFor="sim-modernize" className="p-3 bg-canvas border border-line rounded-xl flex items-center justify-between cursor-pointer hover:border-info transition-colors">
               <div>
-                <p className="text-xs font-bold text-white">Mandate AI Modernized Curriculum</p>
-                <p className="text-[11px] text-slate-400">Adds practical cloud sandboxes & CKA/AWS credentials</p>
+                <p className="text-xs font-bold text-ink">Mandate AI Modernized Curriculum</p>
+                <p className="text-[11px] text-ink-muted">Adds practical cloud sandboxes &amp; CKA/AWS credentials</p>
               </div>
               <input
+                id="sim-modernize"
                 type="checkbox"
                 checked={mandateModernCurriculum}
                 onChange={(e) => setMandateModernCurriculum(e.target.checked)}
-                className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                className="w-4 h-4 accent-[var(--sb-cta)] rounded cursor-pointer"
               />
-            </div>
+            </label>
 
-            <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between">
+            <label htmlFor="sim-bootcamp" className="p-3 bg-canvas border border-line rounded-xl flex items-center justify-between cursor-pointer hover:border-info transition-colors">
               <div>
-                <p className="text-xs font-bold text-white">Authorize Accelerated Certification Bootcamps</p>
-                <p className="text-[11px] text-slate-400">Launch 8-week intensive enterprise hiring cohort</p>
+                <p className="text-xs font-bold text-ink">Authorize Accelerated Certification Bootcamps</p>
+                <p className="text-[11px] text-ink-muted">Launch 8-week intensive enterprise hiring cohort</p>
               </div>
               <input
+                id="sim-bootcamp"
                 type="checkbox"
                 checked={launchNewCourse}
                 onChange={(e) => setLaunchNewCourse(e.target.checked)}
-                className="w-4 h-4 accent-blue-600 rounded cursor-pointer"
+                className="w-4 h-4 accent-[var(--sb-cta)] rounded cursor-pointer"
               />
-            </div>
+            </label>
           </div>
         </div>
 
         {/* Right Column: Projected Outcomes & Before vs After Matrix */}
         <div className="lg:col-span-6 space-y-4">
-          <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center justify-between">
+          <h4 className="text-xs font-bold text-ink-muted font-semibold flex items-center justify-between">
             <span>2. Dynamic Projected Outcomes Matrix</span>
-            <span className="text-emerald-400 font-mono">Live Recalculation</span>
+            <span className="text-positive font-mono">Live Recalculation</span>
           </h4>
 
-          {/* Before vs After Comparison Grid */}
           <div className="grid grid-cols-2 gap-3">
-            {/* Deficit Reduction */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Skill Gap Deficit</span>
-              <p className="text-xl font-black text-white">
-                <span className="line-through text-slate-500 text-sm">+{baseDeficit}%</span> →{" "}
-                <span className="text-emerald-400 font-mono">+{projectedGap}%</span>
+            <div className="p-4 rounded-xl bg-canvas border border-line text-center space-y-1">
+              <span className="text-[10px] font-bold text-ink-faint uppercase">Skill Gap Deficit</span>
+              <p className="text-xl font-black text-ink">
+                <span className="line-through text-ink-faint text-sm">{formatSignedPercent(baseDeficit)}</span> →{" "}
+                <span className="text-positive font-mono">{formatSignedPercent(projectedGap)}</span>
               </p>
-              <span className="text-[11px] font-mono font-bold text-emerald-400 block">
-                -{gapReductionPercent}% Deficit Reduction
+              <span className="text-[11px] font-mono font-bold text-positive block">
+                {gapReductionPercent >= 0 ? `-${gapReductionPercent}%` : `+${Math.abs(gapReductionPercent)}%`} Deficit Change
               </span>
             </div>
 
-            {/* Placement Rate */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Placement Rate</span>
-              <p className="text-xl font-black text-white">
-                <span className="line-through text-slate-500 text-sm">{baselinePlacement}%</span> →{" "}
-                <span className="text-emerald-400 font-mono">{projectedPlacementRate}%</span>
+            <div className="p-4 rounded-xl bg-canvas border border-line text-center space-y-1">
+              <span className="text-[10px] font-bold text-ink-faint uppercase">Placement Rate</span>
+              <p className="text-xl font-black text-ink">
+                <span className="line-through text-ink-faint text-sm">{baselinePlacement}%</span> →{" "}
+                <span className="text-positive font-mono">{projectedPlacementRate}%</span>
               </p>
-              <span className="text-[11px] font-mono font-bold text-emerald-400 block">
+              <span className="text-[11px] font-mono font-bold text-positive block">
                 +{placementSurge}% Placement Surge
               </span>
             </div>
 
-            {/* Employer Satisfaction */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Recruiter Satisfaction</span>
-              <p className="text-xl font-black text-white">
-                <span className="line-through text-slate-500 text-sm">{baselineSatisfaction}%</span> →{" "}
-                <span className="text-purple-400 font-mono">{projectedSatisfaction}%</span>
+            <div className="p-4 rounded-xl bg-canvas border border-line text-center space-y-1">
+              <span className="text-[10px] font-bold text-ink-faint uppercase">Recruiter Satisfaction</span>
+              <p className="text-xl font-black text-ink">
+                <span className="line-through text-ink-faint text-sm">{baselineSatisfaction}%</span> →{" "}
+                <span className="text-info font-mono">{projectedSatisfaction}%</span>
               </p>
-              <span className="text-[11px] font-mono text-purple-300 block">
+              <span className="text-[11px] font-mono text-info block">
                 +{(projectedSatisfaction - baselineSatisfaction)}% Endorsement
               </span>
             </div>
 
-            {/* Economic ROI */}
-            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center space-y-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">State Economic ROI</span>
-              <p className="text-2xl font-black font-mono text-cyan-400">
+            <div className="p-4 rounded-xl bg-canvas border border-line text-center space-y-1">
+              <span className="text-[10px] font-bold text-ink-faint uppercase">State Economic ROI</span>
+              <p className="text-2xl font-black font-mono text-info">
                 {calculatedROI}×
               </p>
-              <span className="text-[10px] text-slate-400 font-mono block">
+              <span className="text-[10px] text-ink-faint font-mono block">
                 Annual Wage Multiple
               </span>
             </div>
           </div>
 
           {/* Financials & Budget Offsetting Dossier */}
-          <div className="p-4 rounded-xl bg-blue-950/30 border border-blue-900/50 space-y-2 text-xs">
-            <div className="flex justify-between border-b border-blue-900/40 pb-2">
-              <span className="text-slate-300">Gross Modernization Investment:</span>
-              <span className="font-mono text-white font-bold">₹{grossCostLakhs} Lakhs</span>
+          <div className="p-4 rounded-xl bg-info-tint border border-info space-y-2 text-xs">
+            <div className="flex justify-between border-b border-line pb-2">
+              <span className="text-ink-muted">Gross Modernization Investment:</span>
+              <span className="font-mono text-ink font-bold">₹{grossCostLakhs} Lakhs</span>
             </div>
-            <div className="flex justify-between border-b border-blue-900/40 pb-2">
-              <span className="text-slate-300">Savings Recovered (Cut {retireOversuppliedSeats} typing seats):</span>
-              <span className="font-mono text-emerald-400 font-bold">-₹{savingsFromSeatCutsLakhs} Lakhs</span>
+            <div className="flex justify-between border-b border-line pb-2">
+              <span className="text-ink-muted">Savings Recovered (Cut {retireOversuppliedSeats} typing seats):</span>
+              <span className="font-mono text-positive font-bold">-₹{savingsFromSeatCutsLakhs} Lakhs</span>
             </div>
             <div className="flex justify-between pt-1 font-bold">
-              <span className="text-white">Net State Budget Impact:</span>
-              <span className="font-mono text-cyan-300">₹{netStateCostLakhs} Lakhs</span>
+              <span className="text-ink">Net State Budget Impact:</span>
+              <span className="font-mono text-info">₹{netStateCostLakhs} Lakhs</span>
             </div>
-            <div className="pt-2 text-[11px] text-slate-300">
-              Generated annual graduate earning capacity: <strong className="text-emerald-400 font-mono">₹{annualGraduateIncomeGeneratedCr} Crores</strong> for {estimatedPlacedCandidates} placed candidates.
+            <div className="pt-2 text-[11px] text-ink-muted">
+              Generated annual graduate earning capacity:{" "}
+              <strong className="text-positive font-mono">₹{annualGraduateIncomeGeneratedCr} Crores</strong> for {estimatedPlacedCandidates} placed candidates.
             </div>
           </div>
 
-          {/* Action Link to Policy Decision Center */}
           <Link
             href="/policy-decisions"
             className="btn-glow w-full justify-center text-xs py-3 font-bold flex items-center gap-2"

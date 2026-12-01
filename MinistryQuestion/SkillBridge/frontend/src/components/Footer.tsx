@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import DataSourcesModal from "@/components/DataSourcesModal";
+import { BrandMark } from "@/components/ui";
 import { PROTOTYPE_DISCLAIMER_TEXT } from "@/lib/intelligenceData";
 import { ArrowRight } from "lucide-react";
 
@@ -17,14 +18,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             {/* Col 1: Brand & Status */}
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white font-bold text-xs">
-                  SB
-                </div>
-                <span className="text-sm font-bold text-ink tracking-wide">
-                  SkillBridge AI Suite
-                </span>
-              </div>
+              <BrandMark href="/" suffix="AI Suite" />
               <p className="text-ink-muted text-xs leading-relaxed">
                 Automated labour-market intelligence, real-time curriculum alignment, and district capacity planning platform for SIH.
               </p>
@@ -46,7 +40,7 @@ export default function Footer() {
 
             {/* Col 2: Intelligence & Gaps */}
             <div>
-              <h4 className="text-ink font-semibold mb-3 text-xs tracking-wider uppercase">
+              <h4 className="text-ink font-semibold mb-3 text-xs font-semibold">
                 Intelligence Modules
               </h4>
               <ul className="space-y-2 text-xs">
@@ -80,7 +74,7 @@ export default function Footer() {
 
             {/* Col 3: Planning & Outcomes */}
             <div>
-              <h4 className="text-ink font-semibold mb-3 text-xs tracking-wider uppercase">
+              <h4 className="text-ink font-semibold mb-3 text-xs font-semibold">
                 Planning & Outcomes
               </h4>
               <ul className="space-y-2 text-xs">
@@ -119,7 +113,7 @@ export default function Footer() {
 
             {/* Col 4: Authority & Methodology */}
             <div>
-              <h4 className="text-ink font-semibold mb-3 text-xs tracking-wider uppercase">
+              <h4 className="text-ink font-semibold mb-3 text-xs font-semibold">
                 Transparency & Governance
               </h4>
               <div className="bg-raised border border-line rounded-xl p-3.5 space-y-2">

@@ -17,44 +17,30 @@ export default function StatCard({
   isPositive = true,
   subtitle,
   icon,
-  accentColor = "blue",
 }: StatCardProps) {
-  const colorMap = {
-    blue: "from-blue-500/20 to-blue-600/5 text-blue-400 border-blue-500/20",
-    emerald: "from-emerald-500/20 to-emerald-600/5 text-emerald-400 border-emerald-500/20",
-    amber: "from-amber-500/20 to-amber-600/5 text-amber-400 border-amber-500/20",
-    rose: "from-rose-500/20 to-rose-600/5 text-rose-400 border-rose-500/20",
-    indigo: "from-indigo-500/20 to-indigo-600/5 text-indigo-400 border-indigo-500/20",
-  };
-
   return (
-    <div className="glass-card p-5 relative overflow-hidden group">
-      {/* Background glow orb */}
-      <div
-        className={`absolute -right-6 -top-6 w-24 h-24 rounded-full blur-2xl opacity-20 bg-gradient-to-br ${colorMap[accentColor]} pointer-events-none group-hover:opacity-40 transition-opacity`}
-      />
-
+    <div className="glass-card p-5">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-semibold text-slate-400 tracking-wide uppercase">
+        <span className="text-xs font-semibold text-ink-muted">
           {label}
         </span>
         {icon && (
-          <span className="text-lg bg-slate-800/80 p-1.5 rounded-lg border border-slate-700/50">
+          <span className="text-sm bg-raised px-2 py-1 rounded-lg border border-line text-ink-muted">
             {icon}
           </span>
         )}
       </div>
 
-      <div className="flex items-baseline gap-2 mb-1.5">
-        <span className="text-3xl font-black text-white tracking-tight">
+      <div className="flex items-baseline gap-2 mb-1.5 flex-wrap">
+        <span className="text-3xl font-black text-ink tracking-tight font-mono tabular-nums">
           {value}
         </span>
         {change && (
           <span
-            className={`text-xs font-bold px-2 py-0.5 rounded-full inline-flex items-center gap-0.5 ${
+            className={`text-xs font-bold px-2 py-0.5 rounded-full border inline-flex items-center gap-0.5 ${
               isPositive
-                ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-                : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
+                ? "bg-positive-tint text-positive border-positive"
+                : "bg-critical-tint text-critical border-critical"
             }`}
           >
             {isPositive ? "↑" : "↓"} {change}
@@ -63,7 +49,7 @@ export default function StatCard({
       </div>
 
       {subtitle && (
-        <p className="text-xs text-slate-400 leading-relaxed">{subtitle}</p>
+        <p className="text-xs text-ink-muted leading-relaxed">{subtitle}</p>
       )}
     </div>
   );
