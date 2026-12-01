@@ -77,7 +77,7 @@ export default function SkillGapsPage() {
         <div className="bg-canvas border border-line rounded-xl p-1 flex items-center text-xs self-start sm:self-auto">
           <button
             onClick={() => setActiveTab("simulator")}
-            className={`px-4 py-2 rounded-lg font-bold transition-all ${
+            className={`px-4 py-2 rounded-lg font-bold transition-colors ${
               activeTab === "simulator"
                 ? "bg-brand-500 text-brand-50 shadow-sm"
                 : "text-ink-muted hover:text-ink"
@@ -87,7 +87,7 @@ export default function SkillGapsPage() {
           </button>
           <button
             onClick={() => setActiveTab("radar")}
-            className={`px-4 py-2 rounded-lg font-bold transition-all ${
+            className={`px-4 py-2 rounded-lg font-bold transition-colors ${
               activeTab === "radar"
                 ? "bg-brand-500 text-brand-50 shadow-sm"
                 : "text-ink-muted hover:text-ink"
@@ -142,7 +142,7 @@ export default function SkillGapsPage() {
                 <button
                   key={sev}
                   onClick={() => setSelectedSeverity(sev)}
-                  className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                     selectedSeverity === sev
                       ? "bg-brand-500 text-brand-50 shadow-sm"
                       : "bg-canvas text-ink-muted border border-line hover:text-ink"

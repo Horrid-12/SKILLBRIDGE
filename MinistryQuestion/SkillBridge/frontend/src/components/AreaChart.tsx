@@ -8,11 +8,11 @@ interface AreaChartProps {
 
 export default function AreaChart({ labels, demand, supply }: AreaChartProps) {
   const W = 720;
-  const H = 260;
+  const H = 190;
   const padL = 8;
   const padR = 8;
-  const padT = 20;
-  const padB = 28;
+  const padT = 16;
+  const padB = 18;
 
   const max =
     Math.max(

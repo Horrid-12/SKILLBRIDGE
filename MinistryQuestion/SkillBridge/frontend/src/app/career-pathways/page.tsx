@@ -55,7 +55,7 @@ export default function CareerPathwaysPage() {
                   setSelectedPathway(p);
                   setActiveStep(1);
                 }}
-                className={`text-left p-4 rounded-xl border transition-all ${
+                className={`text-left p-4 rounded-xl border transition-colors ${
                   isSelected
                     ? "bg-info-tint border-info shadow-lg"
                     : "bg-canvas border-line hover:border-info hover:bg-raised"
@@ -183,12 +183,14 @@ export default function CareerPathwaysPage() {
               {selectedPathway.learningPathStages.map((stage) => {
                 const isCurrent = stage.step === activeStep;
                 return (
-                  <div
+                  <button
                     key={stage.step}
+                    type="button"
                     onClick={() => setActiveStep(stage.step)}
-                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                    aria-pressed={isCurrent}
+                    className={`w-full text-left p-4 rounded-xl border transition-colors ${
                       isCurrent
-                        ? "bg-info-tint border-info shadow-md"
+                        ? "bg-info-tint border-info"
                         : "bg-canvas border-line hover:border-info"
                     }`}
                   >
@@ -196,7 +198,7 @@ export default function CareerPathwaysPage() {
                       <div className="flex items-center gap-2">
                         <span
                           className={`w-6 h-6 rounded-full text-xs font-mono font-bold flex items-center justify-center ${
-                            isCurrent ? "bg-info text-brand-50" : "bg-raised text-ink-muted border border-line"
+                            isCurrent ? "bg-brand-500 text-brand-50" : "bg-raised text-ink-muted border border-line"
                           }`}
                         >
                           {stage.step}
@@ -227,7 +229,7 @@ export default function CareerPathwaysPage() {
                         <span className="text-ink-muted">{stage.practicalProject}</span>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>

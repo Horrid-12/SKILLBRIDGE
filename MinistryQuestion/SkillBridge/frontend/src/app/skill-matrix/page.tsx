@@ -96,7 +96,7 @@ export default function SkillMatrixPage() {
         <div className="flex items-center gap-3 flex-wrap">
           <button
             onClick={() => setIsSourcesModalOpen(true)}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted bg-canvas border border-line hover:text-ink transition-all flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-ink-muted bg-canvas border border-line hover:text-ink transition-colors flex items-center gap-1.5"
           >
             <span className="inline-flex items-center"><Info className="w-3.5 h-3.5" /></span>
             <span>Data Transparency</span>
@@ -178,10 +178,11 @@ export default function SkillMatrixPage() {
         {/* Dropdowns row */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-line">
           <div>
-            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
+            <label htmlFor="sm-sector" className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               Sector
             </label>
             <select
+              id="sm-sector"
               value={selectedSector}
               onChange={(e) => setSelectedSector(e.target.value)}
               className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
@@ -195,10 +196,11 @@ export default function SkillMatrixPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
+            <label htmlFor="sm-district" className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               District
             </label>
             <select
+              id="sm-district"
               value={selectedDistrict}
               onChange={(e) => setSelectedDistrict(e.target.value)}
               className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
@@ -212,10 +214,11 @@ export default function SkillMatrixPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
+            <label htmlFor="sm-proficiency" className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               Proficiency
             </label>
             <select
+              id="sm-proficiency"
               value={selectedProficiency}
               onChange={(e) => setSelectedProficiency(e.target.value)}
               className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
@@ -228,10 +231,11 @@ export default function SkillMatrixPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
+            <label htmlFor="sm-priority" className="block text-[11px] font-bold text-ink-faint uppercase tracking-wider mb-1">
               Deficit Priority
             </label>
             <select
+              id="sm-priority"
               value={selectedPriority}
               onChange={(e) => setSelectedPriority(e.target.value)}
               className="w-full bg-canvas border border-line rounded-lg px-3 py-1.5 text-xs text-ink focus:outline-none focus:border-info"
@@ -256,10 +260,11 @@ export default function SkillMatrixPage() {
             const isOversupplied = item.priority === "OVERSUPPLIED";
 
             return (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 onClick={() => handleOpenReasoning(item)}
-                className={`glass-card p-5 cursor-pointer transition-all hover:scale-[1.02] relative group ${
+                className={`w-full text-left glass-card p-5 transition-colors relative group ${
                   isCritical
                     ? "border-critical bg-critical-tint"
                     : isHigh
@@ -316,7 +321,7 @@ export default function SkillMatrixPage() {
                   <span>{item.openings} Openings</span>
                   <span className="font-mono text-positive font-bold">{item.avgSalary}</span>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -339,7 +344,7 @@ export default function SkillMatrixPage() {
                 <th className="pb-3 font-bold text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-line">
               {filteredSkills.map((item) => (
                 <tr key={item.id} className="hover:bg-raised transition-colors group">
                   {/* Skill Name */}

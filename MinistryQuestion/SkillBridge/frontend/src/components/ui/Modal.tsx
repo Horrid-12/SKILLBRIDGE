@@ -43,6 +43,7 @@ export default function Modal({
   if (!isOpen) return null;
 
   return (
+    // unslop-anything-ignore clickable-div — backdrop click-to-dismiss; keyboard Escape and close button handle keyboard dismissal
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm"
       onClick={(e) => {
@@ -55,7 +56,7 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`bg-surface border border-line rounded-2xl ${maxWidthClass} w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative text-ink focus:outline-none ${className ?? ""}`}
+        className={`bg-surface border border-line rounded-2xl ${maxWidthClass} w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative text-ink ${className ?? ""}`}
       >
         <button
           type="button"

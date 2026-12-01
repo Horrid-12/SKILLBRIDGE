@@ -119,12 +119,14 @@ export default function DistrictPlansPage() {
             {districts.map((d) => {
               const isSelected = selectedDistrict.id === d.id;
               return (
-                <div
+                <button
                   key={d.id}
+                  type="button"
                   onClick={() => setSelectedDistrict(d)}
-                  className={`p-4 rounded-xl cursor-pointer border transition-all ${
+                  aria-pressed={isSelected}
+                  className={`w-full text-left p-4 rounded-xl border transition-colors ${
                     isSelected
-                      ? "bg-info-tint border-info shadow-lg"
+                      ? "bg-info-tint border-info shadow-sm"
                       : "bg-canvas border-line hover:border-info hover:bg-raised"
                   }`}
                 >
@@ -148,7 +150,7 @@ export default function DistrictPlansPage() {
                     <span className="text-info font-semibold">{d.totalVacancies.toLocaleString()} Vacancies</span>
                     <span className="text-ink-muted">{d.activeTrainees.toLocaleString()} Trainees</span>
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>

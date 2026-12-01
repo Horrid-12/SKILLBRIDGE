@@ -36,28 +36,25 @@ export default function Home() {
       <section className="relative text-center py-6">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] h-[200px] bg-[var(--sb-halo)] blur-[100px] rounded-full pointer-events-none -z-10" />
 
-<div className="inline-flex items-center gap-1.5 status-healthy px-3 py-1 rounded-full text-[11px] font-semibold mb-3">
-           <span className="w-1.5 h-1.5 rounded-full bg-cta animate-pulse"></span>
-           Live Intelligence Active
-         </div>
+        <div className="inline-flex items-center gap-1.5 status-healthy px-3 py-1 rounded-full text-[11px] font-semibold mb-3">
+          <span className="badge-dot" aria-hidden="true"></span>
+          Live Intelligence Active
+        </div>
 
-         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-ink max-w-3xl mx-auto leading-[1.1] mb-3">
-           Know Your{" "}
-           <span className="text-ink">
-             Career Readiness
-           </span>
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-ink max-w-3xl mx-auto leading-[1.1] mb-3">
+          Know Your Career Readiness
         </h1>
 
         <p className="text-sm text-ink-muted max-w-xl mx-auto mb-5">
           See how your skills match real employer demand — and exactly what to learn next.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
           <Button variant="primary" size="lg" href="/career-readiness">
             Check My Readiness
           </Button>
-          <Button variant="primary" size="lg" onClick={() => setIsDemoModalOpen(true)}>
-            <Rocket className="w-4 h-4" /> Watch Demo
+          <Button variant="default" size="lg" onClick={() => setIsDemoModalOpen(true)}>
+            <Rocket className="w-4 h-4 text-info" /> Watch Demo
           </Button>
         </div>
       </section>
@@ -67,33 +64,39 @@ export default function Home() {
         <SectionHeader icon={<Target className="w-5 h-5" />} title="Choose Your Path" subtitle="Three ways to use SkillBridge" className="mb-3" />
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Card>
-            <div className="p-5 space-y-3">
-              <GraduationCap className="w-7 h-7 text-ink-muted" />
-              <div>
-                <h3 className="text-sm font-bold text-ink">For Students</h3>
-                <p className="text-xs text-ink-muted mt-0.5">Check your job readiness and find the courses you need.</p>
+            <div className="p-5 flex flex-col justify-between h-full gap-4">
+              <div className="space-y-2">
+                <GraduationCap className="w-6 h-6 text-info" />
+                <div>
+                  <h3 className="text-sm font-bold text-ink">For Students</h3>
+                  <p className="text-xs text-ink-muted mt-0.5">Check your job readiness and find the courses you need.</p>
+                </div>
               </div>
-              <Button variant="primary" size="sm" href="/career-readiness">Check Readiness</Button>
+              <Button variant="default" size="sm" href="/career-readiness" className="self-start">Check Readiness</Button>
             </div>
           </Card>
           <Card>
-            <div className="p-5 space-y-3">
-              <Landmark className="w-7 h-7 text-ink-muted" />
-              <div>
-                <h3 className="text-sm font-bold text-ink">For Government</h3>
-                <p className="text-xs text-ink-muted mt-0.5">Track placement metrics and policy impact across districts.</p>
+            <div className="p-5 flex flex-col justify-between h-full gap-4">
+              <div className="space-y-2">
+                <Landmark className="w-6 h-6 text-info" />
+                <div>
+                  <h3 className="text-sm font-bold text-ink">For Government</h3>
+                  <p className="text-xs text-ink-muted mt-0.5">Track placement metrics and policy impact across districts.</p>
+                </div>
               </div>
-              <Button variant="primary" size="sm" href="/dashboard">Open Dashboard</Button>
+              <Button variant="default" size="sm" href="/dashboard" className="self-start">Open Dashboard</Button>
             </div>
           </Card>
           <Card>
-            <div className="p-5 space-y-3">
-              <Building2 className="w-7 h-7 text-ink-muted" />
-              <div>
-                <h3 className="text-sm font-bold text-ink">For Employers</h3>
-                <p className="text-xs text-ink-muted mt-0.5">Find skilled candidates from our partner pool and validate curriculum.</p>
+            <div className="p-5 flex flex-col justify-between h-full gap-4">
+              <div className="space-y-2">
+                <Building2 className="w-6 h-6 text-info" />
+                <div>
+                  <h3 className="text-sm font-bold text-ink">For Employers</h3>
+                  <p className="text-xs text-ink-muted mt-0.5">Find skilled candidates from our partner pool and validate curriculum.</p>
+                </div>
               </div>
-              <Button variant="primary" size="sm" href="/employers">View Partners</Button>
+              <Button variant="default" size="sm" href="/employers" className="self-start">View Partners</Button>
             </div>
           </Card>
         </div>
@@ -101,7 +104,8 @@ export default function Home() {
 
       {/* Stats + Hot Skills inline */}
       <section>
-        <div className="flex justify-end mb-1.5">
+        <div className="flex items-center justify-between mb-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-faint">Platform Snapshot</h2>
           <Tag label="Demo data (SIH 2026)" tone="neutral" />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
@@ -123,26 +127,26 @@ export default function Home() {
       </section>
 
       {/* Employer Proof Strip */}
-      <section className="glass-card px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+      <section className="glass-card px-4 py-3.5 flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
         <span className="text-[10px] font-bold uppercase tracking-wider text-ink-faint shrink-0">
           Hiring Partners
         </span>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 min-w-0">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 min-w-0 flex-1">
           {EMPLOYER_PARTNERS_DATA.map((e) => (
             <span key={e.id} className="text-xs font-semibold text-ink whitespace-nowrap">
               {e.name}
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-4 sm:ml-auto shrink-0">
-          <div className="text-right">
-            <span className="text-sm font-black text-cta block leading-tight">
+        <div className="flex items-center gap-5 md:ml-auto shrink-0 border-t md:border-t-0 md:border-l border-line pt-2 md:pt-0 md:pl-5">
+          <div className="md:text-right">
+            <span className="text-sm font-black font-mono text-info block leading-tight">
               {EMPLOYER_PARTNERS_DATA.reduce((sum, e) => sum + e.openings, 0).toLocaleString()}
             </span>
             <span className="text-[10px] text-ink-faint">Open roles</span>
           </div>
-          <div className="text-right">
-            <span className="text-sm font-black text-cta block leading-tight">
+          <div className="md:text-right">
+            <span className="text-sm font-black font-mono text-positive block leading-tight">
               {Math.round(
                 EMPLOYER_PARTNERS_DATA.reduce((sum, e) => sum + e.satisfactionRate, 0) /
                   EMPLOYER_PARTNERS_DATA.length
@@ -157,8 +161,8 @@ export default function Home() {
       {/* Hot Skills */}
       <section className="glass-card p-4">
         <div className="flex items-center gap-2 mb-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-critical animate-pulse"></span>
-          <span className="text-[11px] font-bold text-ink uppercase tracking-wider">Hot Skills</span>
+          <TrendingUp className="w-3.5 h-3.5 text-critical" aria-hidden="true" />
+          <span className="text-xs font-bold text-ink">In-Demand Skills</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {[

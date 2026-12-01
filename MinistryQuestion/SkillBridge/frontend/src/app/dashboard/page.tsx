@@ -100,8 +100,8 @@ export default function Dashboard() {
               EXECUTIVE COCKPIT
             </span>
             <span className="text-xs text-ink-faint">•</span>
-            <span className="text-xs text-positive font-mono flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-positive animate-pulse"></span>
+            <span className="text-xs text-positive font-mono flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-positive" aria-hidden="true"></span>
               Live Telemetry Active
             </span>
           </div>
@@ -117,7 +117,7 @@ export default function Dashboard() {
         <div className="flex items-center gap-3 flex-wrap">
           <Link
             href="/policy-decisions"
-            className="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-muted bg-canvas border border-line hover:border-info hover:text-ink transition-all flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl text-xs font-bold text-ink-muted bg-canvas border border-line hover:border-info hover:text-ink transition-colors flex items-center gap-1.5"
           >
             <span className="inline-flex items-center gap-1.5"><Landmark className="w-3.5 h-3.5" /> Policy Decision Center</span>
           </Link>
@@ -273,7 +273,7 @@ export default function Dashboard() {
           <div className="glass-card p-5 border-critical">
             <div className="flex items-center justify-between mb-3 border-b border-line pb-2">
               <h3 className="text-sm font-bold text-ink flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-critical animate-ping"></span>
+                <span className="w-2 h-2 rounded-full bg-critical" aria-hidden="true"></span>
                 <span>Early Warning Alert Engine</span>
               </h3>
               <span className="text-[10px] font-mono text-ink-faint">Autonomous Radar</span>
@@ -286,10 +286,11 @@ export default function Dashboard() {
                 const isCurr = alert.level === "CURRICULUM ALERT";
 
                 return (
-                  <div
+                  <button
                     key={alert.id}
+                    type="button"
                     onClick={() => handleOpenAlertEvidence(alert)}
-                    className={`p-3.5 rounded-xl border text-xs cursor-pointer transition-all hover:scale-[1.01] ${
+                    className={`w-full text-left p-3.5 rounded-xl border text-xs transition-colors ${
                       isCrit
                         ? "bg-critical-tint border-critical text-ink hover:border-critical"
                         : isWarn
@@ -309,7 +310,7 @@ export default function Dashboard() {
                       <span className="text-ink-muted">{alert.affectedDistricts.join(", ")}</span>
                       <span className="underline text-info">View Evidence →</span>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -335,10 +336,11 @@ export default function Dashboard() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {courses.slice(0, 6).map((c) => (
-            <div
+            <button
               key={c.id}
+              type="button"
               onClick={() => setExplainingCourse(c)}
-              className="bg-raised border border-line rounded-xl p-4 cursor-pointer hover:border-info transition-colors space-y-2"
+              className="text-left bg-raised border border-line rounded-xl p-4 hover:border-info transition-colors space-y-2"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono text-ink-faint">{c.code}</span>
@@ -366,7 +368,7 @@ export default function Dashboard() {
               <div className="h-1 w-full rounded-full bg-canvas overflow-hidden">
                 <div className="bg-brand-500 h-full rounded-full" style={{ width: `${c.alignmentScore}%` }} />
               </div>
-            </div>
+            </button>
           ))}
         </div>
       </section>

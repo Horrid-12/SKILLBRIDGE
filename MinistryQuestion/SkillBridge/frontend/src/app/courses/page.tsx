@@ -91,7 +91,7 @@ export default function CoursesPage() {
                 role="tab"
                 aria-selected={lens === opt.key}
                 onClick={() => setLens(opt.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   lens === opt.key
                     ? "bg-cta text-charcoal shadow-sm"
                     : "text-ink-muted hover:text-ink"
@@ -135,6 +135,7 @@ export default function CoursesPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by course name, code, or skill..."
               className="w-full bg-canvas border border-line rounded-xl pl-9 pr-4 py-2.5 text-xs text-ink placeholder:text-ink-faint focus:outline-none focus:border-info"
             />
             <span className="absolute left-3 top-2.5 text-ink-faint"><Search className="w-3.5 h-3.5" /></span>
@@ -228,7 +229,7 @@ export default function CoursesPage() {
 
                     <div className="flex flex-col items-stretch gap-2 flex-shrink-0">
                       <div className="text-center sm:text-right">
-                        <span className="text-2xl font-black text-cta block leading-none">
+                        <span className="text-2xl font-black font-mono text-positive block leading-none">
                           {c.placementRate}%
                         </span>
                         <span className="text-[10px] text-ink-faint">placement rate</span>
