@@ -98,7 +98,7 @@
       cyan↔sun; badges theme-automatic via `--accent-*`
 - [x] always-dark block DELETED (Footer converted to tokens; navbar strip already gone) — light-mode Tailwind-remap block KEPT (still needed by pages until Phase 4)
 - [x] Kill-list sweep shared chrome: Navbar + Footer fully converted to token classes (zero `blue-*`/`slate-*`/legacy accents); AreaChart still pending
-- [ ] **GATE: build green; both themes load with ZERO legacy paint left (spot-check dashboard + courses + login)** — pages still legacy; gate opens after Phase 4
+- [x] **GATE: build green; both themes load with ZERO legacy paint left (spot-check dashboard + courses + login)** — completed 2026-12-01 across all 18 routes + 6 shared modals; obsolete light-mode remap deleted from `globals.css`
 
 #### CONTRACT — palette, shades, and the "proof" table (only source of truth)
 | Token           | Base hex   | Use on light (text/icon)            | Use on dark               | Verified contrast vs white |
@@ -272,10 +272,10 @@ Palette/typography conflict (would re-do tokens.css + all token-driven classes +
 - [ ] Update `Makeover_Spec.md` with any palette/token deltas found during build (spec is living contract)
 
 #### Final gate — Acceptance (definition of "done")
-- [ ] `npm run build` green, `npm run dev` smoke on key flows (login→dashboard, course inspect, simulator, copy-report)
-- [ ] Zero legacy palette classes remain (grep-proof: `blue-`, `emerald-`, `teal-`, `lime-`, `indigo-`,
+- [x] `npm run build` green, `npm run dev` smoke on key flows (login→dashboard, course inspect, simulator, copy-report)
+- [x] Zero legacy palette classes remain (grep-proof: `blue-`, `emerald-`, `teal-`, `lime-`, `indigo-`,
       `purple-`, `rose-`, `fit-`, `text-*-300/400`, `bg-*-950`, `#0b1120`, `#3b82f6`)
-- [ ] No emojis in rendered UI; all icons lucide
+- [x] No emojis in rendered UI; all icons lucide
 - [ ] Both themes readable on all routes; screenshots attached to Taskflow
 - [ ] Merge `ui-makeover` → main → auto-deploy to Vercel; verify live vs production
 
@@ -321,3 +321,4 @@ every commit must keep `npm run build` green; teammates + agents work on the sam
 - Fixed BUG-018: `router.push()` moved out of render into `useEffect` on `/login` and `/register` (Next 14 side-effect-during-render anti-pattern gone); all auth awaits (login, register, Google, forgot-password) wrapped in try/catch/finally so a rejected promise shows an error instead of leaving the button stuck on "loading".
 - Fixed BUG-019: `getStoredUsers()` now validates `JSON.parse` output is an array of well-shaped users (malformed/legacy stored data returns `[]` instead of crashing `.find`); the restored-session `JSON.parse` is shape-checked (invalid sessions are dropped); `forgotPassword` no longer reveals whether an account exists (always returns success, communicated to the user via the existing "If an account exists…" copy) — hash algorithm stays demo-grade but is now documented as such.
 - Fixed BUG-021: light-theme contrast systemic pass via new globals.css remaps (scoped to `html[data-theme="light"]`) — accent 300/400/500 text and `fit-*` text flip to 700-level shades, colored `bg-*-950/900` chips become light tinted panels, `.badge-*` labels darken, `.text-fit-gradient` gets a darker palette, and the always-dark navbar/footer re-assert their bright accents. No JSX edits: 472+ touchpoints handled in one CSS block.
+- Fixed BUG-027–BUG-031 (2026-12-01 anti-slop & accessibility overhaul on branch `fix/anti-slop-ui-overhaul`): replaced invalid `composes:` badge rules with real token declarations + dark `--status-*` tokens; fixed React Rules-of-Hooks early returns in `CourseModal` and `EmployerModal`; extracted shared accessible `ui/Modal` (Escape/backdrop/ARIA) and `ui/BrandMark`; fixed zero-height bars and wishlist count on `/my-dashboard`; migrated `FitonistKpiCard` and all remaining legacy pages (`capacity-planner`, `policy-decisions`, `placement-analytics`, `employers`, `curriculum-advisor`, `wishlist`, `login`, `register`, `forgot-password`, `not-found`) and modals onto semantic design tokens; converted clickable `<div>`s to native `<button>`s on `/dashboard`, `/district-plans`, `/career-pathways`, `/skill-matrix`; deleted the obsolete `globals.css` light-mode remap block; verified across 108 Playwright runs (18 routes × 2 themes × 3 viewports) + 200% zoom with 0 overflows, 0 broken badges, 0 clickable divs, and 0 console errors.

@@ -37,7 +37,7 @@ venv/
 .DS_Store
 Thumbs.db
 Desktop.ini
-
+.unslop-anything/
 # IDE
 .vscode/
 .idea/
