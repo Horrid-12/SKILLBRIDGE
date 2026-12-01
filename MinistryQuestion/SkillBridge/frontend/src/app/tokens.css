@@ -51,7 +51,7 @@
   --sb-canvas: #0f172a;
   --sb-surface: #1e293b;
   --sb-surface-raised: #334155;
-  --sb-hairline: rgba(255, 255, 255, 0.08);
+  --sb-hairline: rgba(255, 255, 255, 0.14);
 
   /* --- text --- */
   --sb-ink: #f8fafc;
