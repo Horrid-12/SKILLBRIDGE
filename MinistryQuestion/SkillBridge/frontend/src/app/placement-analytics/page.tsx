@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { COURSES_CATALOG, CourseData } from "@/lib/intelligenceData";
-import { ClipboardList, Zap, Check, GraduationCap } from "lucide-react";
+import { ClipboardList, Check, GraduationCap } from "lucide-react";
 
 export default function PlacementAnalyticsPage() {
   const [courses, setCourses] = useState<CourseData[]>(COURSES_CATALOG);
@@ -27,228 +27,175 @@ export default function PlacementAnalyticsPage() {
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-positive-tint text-positive border border-positive">
-              OUTCOME VERIFICATION RADAR
-            </span>
-            <span className="text-xs text-ink-faint">•</span>
-            <span className="text-xs text-positive font-mono">
-              Training → Placement Feedback Loop
-            </span>
-          </div>
-          <h1 className="text-3xl font-black text-ink mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
             Placement Outcome Analytics
           </h1>
-          <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
-            Telemetry tracking graduate hiring conversion, salary benchmarks, and employer satisfaction to feed continuous curriculum alignment.
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
+            Graduate hiring conversion, starting salary benchmarks, and time-to-hire across accredited programs.
           </p>
         </div>
 
-        <Link
-          href="/policy-decisions"
-          className="btn-glow text-xs py-2.5 px-4 self-start sm:self-auto"
-        >
-          <span className="inline-flex items-center gap-1.5">
-            <ClipboardList className="w-3.5 h-3.5" /> Policy Decision Center
-          </span>
+        <Link href="/policy-decisions" className="btn-glow text-xs self-start sm:self-auto">
+          <ClipboardList className="w-3.5 h-3.5" /> Policy Decision Center
         </Link>
       </div>
 
-      {/* Before vs After Impact Simulator */}
-      <div className="glass-card p-6 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4">
-          <div className="flex items-center gap-2">
-            <Zap className="w-5 h-5 text-info shrink-0" />
-            <div>
-              <h2 className="text-lg font-black text-ink">
-                Before → After Policy Impact Model
-              </h2>
-              <p className="text-xs text-ink-muted">
-                Macro-level state vocational health transformation through targeted course modernization and seat rebalancing.
-              </p>
-            </div>
+      {/* Before vs After Impact Model (single hairline-divided panel) */}
+      <section className="glass-card overflow-hidden">
+        <div className="px-5 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-bold text-ink">Before → After Policy Impact Model</h2>
+            <p className="text-xs text-ink-muted">
+              Macro-level state vocational outcomes through targeted modernization and seat rebalancing.
+            </p>
           </div>
-          <span className="text-[10px] font-mono text-positive bg-positive-tint border border-positive px-3 py-1 rounded-lg self-start sm:self-auto">
-            Simulated / Prototype Model
-          </span>
+          <span className="text-xs font-mono text-ink-faint">Simulated prototype model</span>
         </div>
 
-        {/* 3-Stage Transformation Flow */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          {/* Col 1: Current State */}
-          <div className="lg:col-span-4 bg-canvas p-4 rounded-xl border border-critical space-y-3">
-            <div className="flex items-center justify-between border-b border-line pb-2">
-              <span className="text-xs font-bold text-critical uppercase tracking-wider">
-                1. Current Baseline State
-              </span>
-              <span className="text-[10px] font-mono text-ink-faint">Unreformed</span>
+        <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-line">
+          <div className="p-5 space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-critical">1. Current Baseline</span>
+              <span className="text-ink-faint font-mono">Unreformed</span>
             </div>
-
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">Skill Alignment</span>
-                <p className="text-lg font-black font-mono text-critical mt-0.5">58%</p>
+            <dl className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <dt className="text-ink-faint">Skill alignment</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-critical">58%</dd>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">Placement Rate</span>
-                <p className="text-lg font-black font-mono text-warning mt-0.5">67%</p>
+              <div>
+                <dt className="text-ink-faint">Placement rate</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-warning">67%</dd>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">Employer Satisfaction</span>
-                <p className="text-lg font-black font-mono text-warning mt-0.5">64%</p>
+              <div>
+                <dt className="text-ink-faint">Employer satisfaction</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-warning">64%</dd>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">State Skill Gap</span>
-                <p className="text-lg font-black font-mono text-critical mt-0.5">42%</p>
+              <div>
+                <dt className="text-ink-faint">State skill gap</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-critical">42%</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Col 2: Recommended Interventions */}
-          <div className="lg:col-span-4 bg-info-tint p-4 rounded-xl border border-info space-y-2.5 text-xs">
-            <div className="flex items-center justify-between border-b border-line pb-2">
-              <span className="text-xs font-bold text-info uppercase tracking-wider">
-                2. Mandated Interventions
-              </span>
-              <span className="text-[10px] font-mono text-info">AI Blueprint</span>
+          <div className="p-5 space-y-3 bg-info-tint/50">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-info">2. Mandated Interventions</span>
+              <span className="text-info font-mono">Blueprint</span>
             </div>
-
-            <ul className="space-y-1.5 text-ink">
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-info shrink-0" />
-                <span>Modernize <strong>8 vocational curricula</strong></span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-info shrink-0" />
-                <span>Launch <strong>3 emerging technology tracks</strong></span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-info shrink-0" />
-                <span>Upskill <strong>27 certified trainers</strong></span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-info shrink-0" />
-                <span>Upgrade <strong>14 virtual sandbox labs</strong></span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="w-3.5 h-3.5 text-info shrink-0" />
-                <span>Reallocate <strong>650 oversupplied seats</strong></span>
-              </li>
+            <ul className="space-y-1.5 text-xs text-ink">
+              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-info shrink-0" /> Modernize 8 vocational curricula</li>
+              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-info shrink-0" /> Launch 3 emerging technology tracks</li>
+              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-info shrink-0" /> Upskill 27 certified trainers</li>
+              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-info shrink-0" /> Upgrade 14 virtual sandbox labs</li>
+              <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-info shrink-0" /> Reallocate 650 oversupplied seats</li>
             </ul>
           </div>
 
-          {/* Col 3: Projected Scenario */}
-          <div className="lg:col-span-4 bg-positive-tint p-4 rounded-xl border border-positive space-y-3">
-            <div className="flex items-center justify-between border-b border-line pb-2">
-              <span className="text-xs font-bold text-positive uppercase tracking-wider">
-                3. Projected Scenario
-              </span>
-              <span className="text-[10px] font-mono text-positive">Simulated Target</span>
+          <div className="p-5 space-y-3 bg-positive-tint/50">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-positive">3. Projected Scenario</span>
+              <span className="text-positive font-mono">Target</span>
             </div>
-
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">Skill Alignment</span>
-                <p className="text-lg font-black font-mono text-positive mt-0.5">87%</p>
+            <dl className="grid grid-cols-2 gap-3 text-xs">
+              <div>
+                <dt className="text-ink-faint">Skill alignment</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-positive">87%</dd>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">Placement Rate</span>
-                <p className="text-lg font-black font-mono text-positive mt-0.5">79%</p>
+              <div>
+                <dt className="text-ink-faint">Placement rate</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-positive">79%</dd>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">Employer Satisfaction</span>
-                <p className="text-lg font-black font-mono text-positive mt-0.5">82%</p>
+              <div>
+                <dt className="text-ink-faint">Employer satisfaction</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-positive">82%</dd>
               </div>
-              <div className="p-2.5 rounded-lg bg-surface border border-line">
-                <span className="text-[10px] text-ink-faint">State Skill Gap</span>
-                <p className="text-lg font-black font-mono text-positive mt-0.5">19%</p>
+              <div>
+                <dt className="text-ink-faint">State skill gap</dt>
+                <dd className="text-lg font-bold font-mono tabular-nums text-positive">19%</dd>
               </div>
-            </div>
+            </dl>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Main Placement Table */}
-      <div className="glass-card p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 border-b border-line pb-3">
+      <section className="glass-card overflow-hidden">
+        <div className="px-5 py-4 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-base font-bold text-ink flex items-center gap-2">
-              <GraduationCap className="w-4 h-4" /> Course-by-Course Placement Outcome Register
-            </h3>
+            <h2 className="text-base font-bold text-ink flex items-center gap-2">
+              <GraduationCap className="w-4 h-4" /> Course Placement Register
+            </h2>
             <p className="text-xs text-ink-muted">
-              Correlating curriculum modernization score directly against verified hiring velocity.
+              Correlating curriculum alignment scores with graduate hiring velocity.
             </p>
           </div>
-          <span className="text-xs font-mono text-ink-muted bg-canvas px-3 py-1 rounded-lg border border-line self-start sm:self-auto">
-            Overall Placement: <strong className="text-positive">{overallPlacementRate}%</strong> ({totalPlaced.toLocaleString()} / {totalEnrolled.toLocaleString()})
+          <span className="text-xs font-mono text-ink-muted">
+            Overall: <strong className="text-positive">{overallPlacementRate}%</strong> ({totalPlaced.toLocaleString()} / {totalEnrolled.toLocaleString()})
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-line text-ink-faint uppercase tracking-wider text-[10px]">
-                <th className="pb-3 font-bold">Course Title &amp; ID</th>
-                <th className="pb-3 font-bold text-center">Alignment</th>
-                <th className="pb-3 font-bold text-center">Enrolled</th>
-                <th className="pb-3 font-bold text-center">Placed</th>
-                <th className="pb-3 font-bold text-center">Placement Rate</th>
-                <th className="pb-3 font-bold text-center">Avg Package</th>
-                <th className="pb-3 font-bold text-center">Time to Hire</th>
-                <th className="pb-3 font-bold text-center">Status</th>
-                <th className="pb-3 font-bold text-right">Action</th>
+              <tr className="border-b border-line text-ink-faint text-[11px]">
+                <th className="py-3 px-5 font-medium">Course</th>
+                <th className="py-3 px-3 font-medium text-right">Alignment</th>
+                <th className="py-3 px-3 font-medium text-right">Enrolled</th>
+                <th className="py-3 px-3 font-medium text-right">Placed</th>
+                <th className="py-3 px-3 font-medium text-right">Rate</th>
+                <th className="py-3 px-3 font-medium text-right">Avg Package</th>
+                <th className="py-3 px-3 font-medium text-right">Time to Hire</th>
+                <th className="py-3 px-3 font-medium">Status</th>
+                <th className="py-3 px-5 font-medium text-right">Action</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {courses.map((c) => (
                 <tr key={c.id} className="hover:bg-raised transition-colors">
-                  <td className="py-3.5 pr-3">
-                    <p className="font-bold text-ink text-xs">{c.name}</p>
-                    <span className="text-[10px] font-mono text-ink-faint">{c.code} • {c.duration}</span>
+                  <td className="py-3 px-5">
+                    <p className="font-semibold text-ink">{c.name}</p>
+                    <span className="text-[11px] font-mono text-ink-faint">{c.code} · {c.duration}</span>
                   </td>
 
-                  <td className="py-3.5 px-2 text-center font-mono font-bold">
-                    <span
-                      className={`px-2 py-1 rounded border ${
-                        c.alignmentScore >= 85
-                          ? "bg-positive-tint text-positive border-positive"
-                          : c.alignmentScore >= 60
-                          ? "bg-warning-tint text-warning border-warning"
-                          : "bg-critical-tint text-critical border-critical"
-                      }`}
-                    >
-                      {c.alignmentScore}%
-                    </span>
+                  <td
+                    className={`py-3 px-3 text-right font-mono tabular-nums font-bold ${
+                      c.alignmentScore >= 85
+                        ? "text-positive"
+                        : c.alignmentScore >= 60
+                        ? "text-warning"
+                        : "text-critical"
+                    }`}
+                  >
+                    {c.alignmentScore}%
                   </td>
 
-                  <td className="py-3.5 px-2 text-center font-mono text-ink-muted">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-ink-muted">
                     {c.enrolled}
                   </td>
 
-                  <td className="py-3.5 px-2 text-center font-mono font-bold text-positive">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-positive">
                     {c.placed}
                   </td>
 
-                  <td className="py-3.5 px-2 text-center">
-                    <span className="text-xs font-mono font-black text-ink">
-                      {c.placementRate}%
-                    </span>
+                  <td className="py-3 px-3 text-right font-mono tabular-nums font-bold text-ink">
+                    {c.placementRate}%
                   </td>
 
-                  <td className="py-3.5 px-2 text-center font-mono font-bold text-positive">
+                  <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-positive whitespace-nowrap">
                     {c.alignmentScore > 80 ? "₹7.8 LPA" : c.alignmentScore > 60 ? "₹5.6 LPA" : "₹3.1 LPA"}
                   </td>
 
-                  <td className="py-3.5 px-2 text-center font-mono text-ink-muted">
-                    {c.alignmentScore > 80 ? "42 Days" : c.alignmentScore > 60 ? "75 Days" : "130+ Days"}
+                  <td className="py-3 px-3 text-right font-mono tabular-nums text-ink-muted whitespace-nowrap">
+                    {c.alignmentScore > 80 ? "42 days" : c.alignmentScore > 60 ? "75 days" : "130+ days"}
                   </td>
 
-                  <td className="py-3.5 px-2 text-center">
+                  <td className="py-3 px-3">
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${
                         c.decisionStatus === "ALIGNED"
                           ? "badge-aligned"
                           : c.decisionStatus === "UPDATE REQUIRED"
@@ -262,11 +209,8 @@ export default function PlacementAnalyticsPage() {
                     </span>
                   </td>
 
-                  <td className="py-3.5 pl-2 text-right">
-                    <Link
-                      href="/courses"
-                      className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-info-tint text-info hover:bg-brand-500 hover:text-brand-50 border border-info transition-colors whitespace-nowrap"
-                    >
+                  <td className="py-3 px-5 text-right">
+                    <Link href="/courses" className="text-xs font-semibold text-info hover:underline whitespace-nowrap">
                       Audit →
                     </Link>
                   </td>
@@ -275,7 +219,7 @@ export default function PlacementAnalyticsPage() {
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

@@ -15,12 +15,12 @@
    --color-charcoal: #242424;
    --color-cyan: #00E5FF;
 
-   /* --- CTA / primary action (deep teal) --- */
---sb-cta: #06b6d4;
-  --sb-cta-hover: #0891b2;
+   /* --- CTA / primary action (deep teal #0F766E light / bright cyan #22d3ee dark) --- */
+  --sb-cta: #0f766e;
+  --sb-cta-hover: #0d5d56;
   --sb-cta-bg: var(--sb-cta);
   --sb-cta-bg-hover: var(--sb-cta-hover);
-  --sb-cta-text: var(--color-charcoal);
+  --sb-cta-text: #ffffff;
 
   /* --- 3a.2.2: cyan text on light surfaces --- */
   --color-cyan-700: #00808F;
@@ -52,6 +52,11 @@
   --sb-surface: #1e293b;
   --sb-surface-raised: #334155;
   --sb-hairline: rgba(255, 255, 255, 0.14);
+  --sb-cta: #22d3ee;
+  --sb-cta-hover: #06b6d4;
+  --sb-cta-bg: var(--sb-cta);
+  --sb-cta-bg-hover: var(--sb-cta-hover);
+  --sb-cta-text: #0f172a;
 
   /* --- text --- */
   --sb-ink: #f8fafc;
@@ -79,9 +84,14 @@
 
 html[data-theme="light"] {
   --sb-canvas: #f8fafc;
-  --sb-surface: #f1f5f9;
-  --sb-surface-raised: #ffffff;
+  --sb-surface: #ffffff;
+  --sb-surface-raised: #f1f5f9;
   --sb-hairline: #e2e8f0;
+  --sb-cta: #0f766e;
+  --sb-cta-hover: #0d5d56;
+  --sb-cta-bg: var(--sb-cta);
+  --sb-cta-bg-hover: var(--sb-cta-hover);
+  --sb-cta-text: #ffffff;
   --sb-ink: #0f172a;
   --sb-ink-muted: #475569;
   --sb-ink-faint: #58677c; /* ≥5.26:1 on light surface; ≥4.77:1 on brand-50 */

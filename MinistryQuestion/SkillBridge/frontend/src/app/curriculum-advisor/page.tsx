@@ -179,37 +179,28 @@ export default function CurriculumAdvisorPage() {
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-info-tint text-info border border-info">
-              AI SYLLABUS MODERNIZATION ENGINE
-            </span>
-            <span className="text-xs text-ink-faint">•</span>
-            <span className="text-xs text-positive font-mono">
-              Real-Time Labour Translation
-            </span>
-          </div>
-          <h1 className="text-3xl font-black text-ink mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ink tracking-tight">
             AI Course Curriculum Advisor
           </h1>
-          <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
-            Audit any proposed vocational syllabus against employer demand to generate 4-stage modular upgrade plans, lab requirements, and certification maps.
+          <p className="text-xs sm:text-sm text-ink-muted mt-1">
+            Audit a vocational syllabus against employer demand to generate modular upgrade plans, lab requirements, and certifications.
           </p>
         </div>
 
         <Link
           href="/courses"
-          className="btn-secondary text-xs py-2 px-3.5 self-start sm:self-auto"
+          className="btn-secondary text-xs self-start sm:self-auto"
         >
-          <span>← Back to Course Catalog</span>
+          ← Back to Course Catalog
         </Link>
       </div>
 
       {/* Preset Course Selectors */}
-      <div className="glass-card p-4 space-y-2">
-        <span className="text-xs font-bold text-ink-faint uppercase tracking-wider block">
-          Quick Load Active State Course for AI Audit:
+      <div className="space-y-2">
+        <span className="text-xs font-medium text-ink-muted block">
+          Quick-load a state course
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           {COURSES_CATALOG.slice(0, 4).map((c) => (
@@ -218,15 +209,15 @@ export default function CurriculumAdvisorPage() {
               type="button"
               onClick={() => handleSelectCatalogCourse(c)}
               aria-pressed={selectedCourseCode === c.code}
-              className={`text-left p-3 rounded-xl border transition-colors ${
+              className={`text-left p-3 rounded-lg border transition-colors ${
                 selectedCourseCode === c.code
                   ? "bg-info-tint border-info"
-                  : "bg-canvas border-line hover:border-info"
+                  : "bg-surface border-line hover:border-info"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-mono text-info font-bold">{c.code}</span>
-                <span className="text-[10px] font-mono font-bold text-positive">{c.alignmentScore}%</span>
+                <span className="text-[11px] font-mono text-info font-semibold">{c.code}</span>
+                <span className="text-[11px] font-mono font-semibold text-positive">{c.alignmentScore}%</span>
               </div>
               <p className="text-xs font-bold text-ink truncate">{c.name}</p>
             </button>
