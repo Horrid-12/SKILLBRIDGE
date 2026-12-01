@@ -15,18 +15,18 @@ export default function BrandMark({
   suffix,
   className,
 }: BrandMarkProps) {
-  const boxSize = size === "md" ? "w-10 h-10 rounded-xl" : "w-9 h-9 rounded-xl";
-  const iconSize = size === "md" ? "w-5 h-5" : "w-4 h-4";
-  const textSize = size === "md" ? "text-xl" : "text-base";
+  const boxSize = size === "md" ? "w-9 h-9 rounded-lg" : "w-8 h-8 rounded-lg";
+  const iconSize = size === "md" ? "w-4.5 h-4.5" : "w-4 h-4";
+  const textSize = size === "md" ? "text-lg" : "text-base";
 
   const content = (
-    <span className={`inline-flex items-center gap-2.5 group ${className ?? ""}`}>
-      <span className={`${boxSize} bg-brand-500 flex items-center justify-center shrink-0 shadow-sm`}>
-        <Zap className={`${iconSize} text-cta`} strokeWidth={2.25} />
+    <span className={`inline-flex items-center gap-2 group ${className ?? ""}`}>
+      <span className={`${boxSize} bg-brand-500 flex items-center justify-center shrink-0`}>
+        <Zap className={`${iconSize} text-brand-50`} strokeWidth={2.25} />
       </span>
-      <span className={`${textSize} font-black tracking-tight text-ink`}>
+      <span className={`${textSize} font-bold tracking-tight text-ink`}>
         Skill<span className="text-info">Bridge</span>
-        {suffix && <span className="font-bold text-ink-muted ml-1.5 text-sm">{suffix}</span>}
+        {suffix && <span className="font-medium text-ink-muted ml-1.5 text-sm">{suffix}</span>}
       </span>
     </span>
   );

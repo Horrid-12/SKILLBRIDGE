@@ -87,7 +87,7 @@ export default function CareerPathwaysPage() {
 
             {/* Required Skills Matrix */}
             <div className="space-y-3 mb-5">
-              <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-ink-muted font-semibold">
                 Mandatory Industry Competencies
               </h4>
               <div className="flex flex-wrap gap-1.5">
@@ -104,7 +104,7 @@ export default function CareerPathwaysPage() {
 
             {/* Mapped State Courses */}
             <div className="space-y-3 mb-5">
-              <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-ink-muted font-semibold">
                 Mapped State Vocational Curricula
               </h4>
               <div className="space-y-2">
@@ -130,7 +130,7 @@ export default function CareerPathwaysPage() {
 
             {/* Detected Skill Deficits */}
             <div className="p-4 rounded-xl bg-critical-tint border border-critical space-y-2">
-              <h4 className="text-xs font-bold text-critical uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-critical font-semibold">
                 <AlertTriangle className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" />Critical Mismatch Deficits
               </h4>
               <div className="space-y-2 text-xs">

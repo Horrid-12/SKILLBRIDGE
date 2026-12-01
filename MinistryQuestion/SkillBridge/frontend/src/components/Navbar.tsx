@@ -195,7 +195,7 @@ export default function Navbar() {
                 { label: "Government", items: ADMIN_NAV_ITEMS },
               ].map((group) => (
                 <div key={group.label}>
-                  <p className="text-[10px] font-mono font-semibold uppercase tracking-wider text-ink-faint px-1 mb-1">
+                  <p className="text-[11px] font-semibold text-ink-faint px-1 mb-1">
                     {group.label}
                   </p>
                   <div className="grid grid-cols-2 gap-1">

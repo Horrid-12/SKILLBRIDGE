@@ -13,13 +13,12 @@ body {
   --panel: var(--sb-surface);
   --panel-soft: var(--sb-surface-raised);
   --hairline: var(--sb-hairline);
-  --navbar: rgba(20, 20, 20, 0.94);
+  --navbar: rgba(10, 10, 10, 0.92);
   --input-autofill-bg: var(--sb-surface);
   --input-autofill-text: var(--sb-ink);
   --chart-grid: var(--sb-hairline);
   --primary: var(--sb-brand);
   --primary-hover: var(--sb-brand-hover);
-  --fit-gradient: var(--sb-fit-gradient);
 }
 
 html[data-theme="light"] {
@@ -28,13 +27,12 @@ html[data-theme="light"] {
   --panel: var(--sb-surface);
   --panel-soft: var(--sb-surface-raised);
   --hairline: var(--sb-hairline);
-  --navbar: rgba(248, 250, 252, 0.94);
+  --navbar: rgba(255, 255, 255, 0.92);
   --input-autofill-bg: var(--sb-surface);
   --input-autofill-text: var(--sb-ink);
   --chart-grid: var(--sb-hairline);
   --primary: var(--sb-brand);
   --primary-hover: var(--sb-brand-hover);
-  --fit-gradient: var(--sb-fit-gradient);
   color-scheme: light;
 }
 
@@ -48,16 +46,20 @@ body {
   min-height: 100vh;
 }
 
-/* Surface panel */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Monochrome hairline surface */
 .glass-card {
   background: var(--panel);
   border: 1px solid var(--hairline);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   transition: border-color 0.15s ease;
 }
 
 .glass-card:hover {
-  border-color: color-mix(in srgb, var(--sb-brand) 30%, var(--hairline));
+  border-color: color-mix(in srgb, var(--foreground) 18%, var(--hairline));
 }
 
 .glass-card-interactive {
@@ -65,16 +67,16 @@ body {
 }
 
 .glass-card-interactive:hover {
-  border-color: color-mix(in srgb, var(--sb-cta) 55%, var(--hairline));
+  border-color: var(--sb-cta);
 }
 
-/* Primary action button */
+/* Primary action button (SkillBridge Blue CTA) */
 .btn-glow {
   background: var(--sb-cta-bg);
   color: var(--sb-cta-text);
   font-weight: 600;
-  padding: 0.55rem 1.15rem;
-  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
   transition: background-color 0.15s ease;
   display: inline-flex;
   align-items: center;
@@ -89,8 +91,8 @@ body {
   background: var(--panel);
   color: var(--foreground);
   border: 1px solid var(--hairline);
-  padding: 0.55rem 1.1rem;
-  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
   font-weight: 500;
   transition: background-color 0.15s ease, border-color 0.15s ease;
   display: inline-flex;
@@ -100,18 +102,14 @@ body {
 
 .btn-secondary:hover {
   background: var(--panel-soft);
-  border-color: color-mix(in srgb, var(--foreground) 25%, var(--hairline));
+  border-color: color-mix(in srgb, var(--foreground) 22%, var(--hairline));
 }
 
 .ring-fit {
-  border-color: color-mix(in srgb, var(--sb-cta) 45%, var(--hairline));
+  border-color: var(--sb-cta);
 }
 
-/* =========================================================
-     Status badges — Makeover_Spec Section 3a.
-     Charcoal text + 4px colored dot + tinted bg + colored border.
-     Neutral: no dot.
-     ========================================================= */
+/* Status badges — status color + label text */
 .status-badge {
   display: inline-flex;
   align-items: center;
@@ -125,20 +123,10 @@ body {
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.status-badge .badge-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
 .status-healthy {
   background: var(--status-healthy-bg);
   color: var(--status-text);
   border-color: var(--status-healthy-border);
-}
-.status-healthy .badge-dot {
-  background: var(--status-healthy-dot);
 }
 
 .status-warning {
@@ -146,17 +134,11 @@ body {
   color: var(--status-text);
   border-color: var(--status-warning-border);
 }
-.status-warning .badge-dot {
-  background: var(--status-warning-dot);
-}
 
 .status-critical {
   background: var(--status-critical-bg);
   color: var(--status-text);
   border-color: var(--status-critical-border);
-}
-.status-critical .badge-dot {
-  background: var(--status-critical-dot);
 }
 
 .status-neutral {
@@ -164,11 +146,8 @@ body {
   color: var(--status-text);
   border-color: var(--status-neutral-border);
 }
-.status-neutral .badge-dot {
-  display: none;
-}
 
-/* Legacy aliases — real token declarations (BUG-027 fix) */
+/* Status pill aliases */
 .badge-aligned,
 .badge-update,
 .badge-critical,
@@ -206,7 +185,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--sb-cta) 25%, transparent);
+  background: color-mix(in srgb, var(--sb-cta) 22%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -218,7 +197,7 @@ body {
   }
 }
 
-/* Modern clean scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -229,7 +208,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--foreground) 22%, transparent);
+  background: color-mix(in srgb, var(--foreground) 20%, transparent);
   border-radius: 4px;
 }
 
@@ -237,7 +216,7 @@ body {
   background: color-mix(in srgb, var(--foreground) 35%, transparent);
 }
 
-/* Fix browser autofill white background on inputs */
+/* Browser autofill surface override */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,

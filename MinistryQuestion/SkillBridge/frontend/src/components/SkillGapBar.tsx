@@ -77,8 +77,8 @@ export default function SkillGapBar({
             >
               {item.gap > 0 ? `+${item.gap}%` : `${item.gap}%`}
             </div>
-            <span className="text-[10px] text-ink-faint uppercase tracking-wider font-semibold">
-              {item.gap > 0 ? "Talent Deficit" : "Surplus"}
+            <span className="text-[11px] text-ink-faint font-medium">
+              {item.gap > 0 ? "Talent deficit" : "Surplus"}
             </span>
           </div>
 

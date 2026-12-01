@@ -34,7 +34,7 @@ export default function DataSourcesModal({ isOpen, onClose }: DataSourcesModalPr
       <div className="p-4 rounded-2xl bg-warning-tint border border-warning mb-6 flex items-start gap-3">
         <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
         <div>
-          <h4 className="text-xs font-bold text-warning uppercase tracking-wider">
+          <h4 className="text-xs font-bold text-warning font-semibold">
             Prototype Evaluation Dataset Notice
           </h4>
           <p className="text-xs text-ink-muted mt-1 leading-relaxed">
@@ -45,7 +45,7 @@ export default function DataSourcesModal({ isOpen, onClose }: DataSourcesModalPr
 
       {/* Sources Table */}
       <div className="space-y-3 mb-6">
-        <h3 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
+        <h3 className="text-xs font-bold text-ink-muted font-semibold">
           Telemetry Ingestion Channels
         </h3>
 
@@ -88,7 +88,7 @@ export default function DataSourcesModal({ isOpen, onClose }: DataSourcesModalPr
 
       {/* Methodology Flow */}
       <div className="p-4 rounded-2xl bg-canvas border border-line mb-6 space-y-2 text-xs text-ink-muted">
-        <h4 className="text-xs font-bold text-ink uppercase tracking-wider">
+        <h4 className="text-xs font-bold text-ink font-semibold">
           Scoring & Recommendation Formula
         </h4>
         <p className="leading-relaxed">

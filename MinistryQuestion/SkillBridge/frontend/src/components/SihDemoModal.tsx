@@ -269,7 +269,7 @@ export default function SihDemoModal({ isOpen, onClose }: SihDemoModalProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line pb-4">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-mono font-bold text-info uppercase tracking-widest">
+              <span className="text-xs font-mono font-bold text-info font-semibold">
                 STAGE {currentStep.stepNumber} OF 10
               </span>
               <span className="text-xs text-ink-faint">•</span>
@@ -297,7 +297,7 @@ export default function SihDemoModal({ isOpen, onClose }: SihDemoModalProps) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {currentStep.visualData.map((v, i) => (
             <div key={i} className="bg-canvas p-4 rounded-xl border border-line text-center">
-              <span className="text-[11px] font-semibold text-ink-faint uppercase tracking-wider block">
+              <span className="text-[11px] font-semibold text-ink-faint font-semibold block">
                 {v.label}
               </span>
               <p className={`text-2xl font-black font-mono mt-1 ${v.color || "text-ink"}`}>
@@ -311,7 +311,7 @@ export default function SihDemoModal({ isOpen, onClose }: SihDemoModalProps) {
         {/* System Action & Evidence */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="p-4 rounded-xl bg-info-tint border border-info space-y-1">
-            <span className="text-[11px] font-bold text-info uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-info font-semibold block">
               <Zap className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" />SkillBridge Automated Action:
             </span>
             <p className="text-xs text-ink-muted leading-relaxed">
@@ -320,7 +320,7 @@ export default function SihDemoModal({ isOpen, onClose }: SihDemoModalProps) {
           </div>
 
           <div className="p-4 rounded-xl bg-positive-tint border border-positive space-y-1">
-            <span className="text-[11px] font-bold text-positive uppercase tracking-wider block">
+            <span className="text-[11px] font-bold text-positive font-semibold block">
               <Search className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" />Verified Telemetry Evidence:
             </span>
             <p className="text-xs text-ink-muted leading-relaxed italic">

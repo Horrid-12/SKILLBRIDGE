@@ -229,7 +229,7 @@ export default function CurriculumAdvisorPage() {
       <form onSubmit={handleAuditSubmit} className="glass-card p-6 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="ca-course-title" className="block text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5">
+            <label htmlFor="ca-course-title" className="block text-xs font-bold text-ink-muted font-semibold mb-1.5">
               Course Title
             </label>
             <input
@@ -243,7 +243,7 @@ export default function CurriculumAdvisorPage() {
           </div>
 
           <div>
-            <label htmlFor="ca-target-role" className="block text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5">
+            <label htmlFor="ca-target-role" className="block text-xs font-bold text-ink-muted font-semibold mb-1.5">
               Target Industrial Job Role
             </label>
             <input
@@ -258,7 +258,7 @@ export default function CurriculumAdvisorPage() {
         </div>
 
         <div>
-          <label htmlFor="ca-syllabus" className="block text-xs font-bold text-ink-muted uppercase tracking-wider mb-1.5">
+          <label htmlFor="ca-syllabus" className="block text-xs font-bold text-ink-muted font-semibold mb-1.5">
             Current Syllabus Modules &amp; Topics Outline
           </label>
           <textarea
@@ -355,7 +355,7 @@ export default function CurriculumAdvisorPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Current Curriculum */}
             <div className="glass-card p-5 space-y-3">
-              <h3 className="text-xs font-bold text-ink-muted uppercase tracking-wider flex items-center gap-2 border-b border-line pb-2">
+              <h3 className="text-xs font-bold text-ink-muted font-semibold flex items-center gap-2 border-b border-line pb-2">
                 <ClipboardList className="w-4 h-4" /> Stage 1: Current Curriculum Baseline
               </h3>
 
@@ -399,7 +399,7 @@ export default function CurriculumAdvisorPage() {
 
             {/* Industry Requirements */}
             <div className="glass-card p-5 border-info space-y-3">
-              <h3 className="text-xs font-bold text-info uppercase tracking-wider flex items-center gap-2 border-b border-line pb-2">
+              <h3 className="text-xs font-bold text-info font-semibold flex items-center gap-2 border-b border-line pb-2">
                 <Building2 className="w-4 h-4" /> Stage 2: Industry Requirements &amp; Expectations
               </h3>
 
@@ -527,14 +527,14 @@ export default function CurriculumAdvisorPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-ink-muted">
                       <div>
-                        <span className="text-[10px] font-bold text-ink-faint uppercase tracking-wider block">
+                        <span className="text-[10px] font-bold text-ink-faint font-semibold block">
                           Action Rationale:
                         </span>
                         <p className="mt-0.5 text-ink">{m.reason}</p>
                       </div>
 
                       <div>
-                        <span className="text-[10px] font-bold text-ink-faint uppercase tracking-wider block">
+                        <span className="text-[10px] font-bold text-ink-faint font-semibold block">
                           Practical Lab Requirement:
                         </span>
                         <p className="text-info font-mono mt-0.5">{m.practicalLabRequirement}</p>
@@ -559,7 +559,7 @@ export default function CurriculumAdvisorPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 rounded-xl bg-canvas border border-line space-y-2">
-                <span className="text-xs font-bold text-info uppercase tracking-wider block">
+                <span className="text-xs font-bold text-info font-semibold block">
                   <ScrollText className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" />Recognized Industry Certifications
                 </span>
                 <ul className="text-xs text-ink-muted space-y-1">
@@ -573,7 +573,7 @@ export default function CurriculumAdvisorPage() {
               </div>
 
               <div className="p-4 rounded-xl bg-canvas border border-line space-y-2">
-                <span className="text-xs font-bold text-info uppercase tracking-wider block">
+                <span className="text-xs font-bold text-info font-semibold block">
                   <Cloud className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" />Tools &amp; Cloud Platforms
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -586,7 +586,7 @@ export default function CurriculumAdvisorPage() {
               </div>
 
               <div className="p-4 rounded-xl bg-canvas border border-line space-y-2">
-                <span className="text-xs font-bold text-positive uppercase tracking-wider block">
+                <span className="text-xs font-bold text-positive font-semibold block">
                   <Users className="w-3.5 h-3.5 inline-block mr-1 -mt-0.5" />Trainer &amp; Lab Sandbox Planning
                 </span>
                 <p className="text-[11px] text-ink-muted">

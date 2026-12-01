@@ -252,7 +252,7 @@ export default function IntelligenceLoop() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 border-b border-line pb-5">
         <div>
           <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-info-tint text-info border border-info uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-info-tint text-info border border-info font-semibold">
               CENTRAL INTELLIGENCE PIPELINE
             </span>
             <span className="text-xs text-ink-faint">•</span>
@@ -332,7 +332,7 @@ export default function IntelligenceLoop() {
             </p>
 
             <div className="p-3.5 rounded-xl bg-surface border border-line space-y-1.5">
-              <span className="text-[10px] font-bold text-ink-faint uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-ink-faint font-semibold block">
                 How It Operates in SkillBridge:
               </span>
               <p className="text-xs text-ink-muted leading-relaxed">
@@ -342,7 +342,7 @@ export default function IntelligenceLoop() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-info-tint border border-info">
-                <span className="text-[10px] font-bold text-info uppercase tracking-wider block mb-1">
+                <span className="text-[10px] font-bold text-info font-semibold block mb-1">
                   <Search className="w-3 h-3 inline-block mr-1 -mt-0.5" />Live Telemetry Signal:
                 </span>
                 <p className="text-xs text-ink-muted leading-relaxed">
@@ -351,7 +351,7 @@ export default function IntelligenceLoop() {
               </div>
 
               <div className="p-3 rounded-xl bg-positive-tint border border-positive">
-                <span className="text-[10px] font-bold text-positive uppercase tracking-wider block mb-1">
+                <span className="text-[10px] font-bold text-positive font-semibold block mb-1">
                   <Zap className="w-3 h-3 inline-block mr-1 -mt-0.5" />Downstream Action Generated:
                 </span>
                 <p className="text-xs text-ink-muted leading-relaxed">
@@ -364,7 +364,7 @@ export default function IntelligenceLoop() {
           {/* Right Metrics & Quick Jump (5 cols) */}
           <div className="lg:col-span-5 space-y-4 bg-surface p-5 rounded-xl border border-line">
             <div className="flex items-center justify-between border-b border-line pb-3">
-              <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-ink-muted font-semibold">
                 Stage {activeStage.number} Telemetry KPIs
               </h4>
               <span className="text-[10px] font-mono text-positive font-semibold">

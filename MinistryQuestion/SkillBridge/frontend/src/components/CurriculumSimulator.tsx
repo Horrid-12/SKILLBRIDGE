@@ -89,7 +89,7 @@ export default function CurriculumSimulator({
             <span className="p-1.5 rounded-lg bg-info-tint text-info border border-info">
               <Zap className="w-4 h-4" />
             </span>
-            <span className="text-xs font-mono font-bold text-info uppercase tracking-widest">
+            <span className="text-xs font-mono font-bold text-info font-semibold">
               WHAT-IF POLICY SIMULATOR v2.4
             </span>
           </div>
@@ -110,7 +110,7 @@ export default function CurriculumSimulator({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: 9 Policy Levers */}
         <div className="lg:col-span-6 space-y-4">
-          <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
+          <h4 className="text-xs font-bold text-ink-muted font-semibold">
             1. Configure Policy Levers &amp; Investment Inputs
           </h4>
 
@@ -288,7 +288,7 @@ export default function CurriculumSimulator({
 
         {/* Right Column: Projected Outcomes & Before vs After Matrix */}
         <div className="lg:col-span-6 space-y-4">
-          <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider flex items-center justify-between">
+          <h4 className="text-xs font-bold text-ink-muted font-semibold flex items-center justify-between">
             <span>2. Dynamic Projected Outcomes Matrix</span>
             <span className="text-positive font-mono">Live Recalculation</span>
           </h4>

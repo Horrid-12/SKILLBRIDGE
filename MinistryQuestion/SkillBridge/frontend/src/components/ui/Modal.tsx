@@ -56,7 +56,7 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`bg-surface border border-line rounded-2xl ${maxWidthClass} w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative text-ink ${className ?? ""}`}
+        className={`bg-surface border border-line rounded-lg ${maxWidthClass} w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative text-ink ${className ?? ""}`}
       >
         <button
           type="button"

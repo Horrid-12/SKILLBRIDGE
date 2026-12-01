@@ -172,7 +172,7 @@ export default function CourseModal({
       {/* Curriculum Summary */}
       {course.curriculum_summary && (
         <div className="mb-6 p-4 rounded-xl bg-canvas border border-line">
-          <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-1">
+          <h4 className="text-xs font-semibold mb-1">
             Curriculum Audit Summary
           </h4>
           <p className="text-xs text-ink-muted leading-relaxed">
@@ -183,7 +183,7 @@ export default function CourseModal({
 
       {/* Current Active Skills */}
       <div className="mb-6">
-        <h4 className="text-xs font-bold text-ink-muted uppercase tracking-wider mb-2">
+        <h4 className="text-xs font-semibold mb-2">
           Active Syllabus Skills
         </h4>
         <div className="flex flex-wrap gap-2">
@@ -201,7 +201,7 @@ export default function CourseModal({
       {/* Missing Industry Modules to Upgrade */}
       {course.missing_skills && course.missing_skills.length > 0 && (
         <div className="mb-6 p-4 rounded-xl bg-info-tint border border-info">
-          <h4 className="text-xs font-bold text-info uppercase tracking-wider mb-1">
+          <h4 className="text-xs font-semibold text-info mb-1">
             Detected Missing Industry Modules
           </h4>
           <p className="text-xs text-ink-muted mb-3">

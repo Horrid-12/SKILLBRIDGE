@@ -101,7 +101,7 @@ export default function ScoreExplainerModal({ course, onClose }: ScoreExplainerM
       {/* Summary Score Card */}
       <div className="bg-canvas p-4 rounded-2xl border border-line mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-bold text-ink-faint uppercase tracking-wider block">
+          <span className="text-xs font-bold text-ink-faint font-semibold block">
             Automated Score Rationale:
           </span>
           <p className="text-xs text-ink-muted mt-1 leading-relaxed">
@@ -120,7 +120,7 @@ export default function ScoreExplainerModal({ course, onClose }: ScoreExplainerM
 
       {/* 6-Factor Weighted Breakdown */}
       <div className="space-y-4 mb-6">
-        <h3 className="text-xs font-bold text-ink-muted uppercase tracking-wider">
+        <h3 className="text-xs font-bold text-ink-muted font-semibold">
           Weighted Component Matrix (100% Total)
         </h3>
 
@@ -157,7 +157,7 @@ export default function ScoreExplainerModal({ course, onClose }: ScoreExplainerM
       {/* Policy Decision Recommendation */}
       <div className="p-4 rounded-2xl bg-info-tint border border-info mb-6 space-y-1.5">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="text-xs font-bold text-info uppercase tracking-wider">
+          <span className="text-xs font-bold text-info font-semibold">
             Course Decision Engine Verdict:
           </span>
           <span className="text-xs font-mono font-black text-brand-50 bg-brand-500 px-2.5 py-0.5 rounded">

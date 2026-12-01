@@ -21,7 +21,7 @@ export default function StatCard({
   return (
     <div className="glass-card p-5">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-xs font-semibold text-ink-faint tracking-wide uppercase">
+        <span className="text-xs font-semibold text-ink-muted">
           {label}
         </span>
         {icon && (
