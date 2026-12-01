@@ -78,7 +78,7 @@ body {
   padding: 0.65rem 1.4rem;
   border-radius: 0.65rem;
   box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--sb-cta-bg) 60%, transparent);
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -96,7 +96,7 @@ body {
   padding: 0.65rem 1.25rem;
   border-radius: 0.65rem;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -203,11 +203,55 @@ body {
   display: none;
 }
 
-/* Legacy aliases — re-mapped to Section 3a roles */
-.badge-aligned     { composes: status-healthy; }
-.badge-update      { composes: status-warning; }
-.badge-critical    { composes: status-critical; }
-.badge-oversupplied { composes: status-neutral; }
+/* Legacy aliases — real token declarations (BUG-027 fix) */
+.badge-aligned,
+.badge-update,
+.badge-critical,
+.badge-oversupplied {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+}
+.badge-aligned {
+  background: var(--status-healthy-bg);
+  color: var(--status-text);
+  border-color: var(--status-healthy-border);
+}
+.badge-update {
+  background: var(--status-warning-bg);
+  color: var(--status-text);
+  border-color: var(--status-warning-border);
+}
+.badge-critical {
+  background: var(--status-critical-bg);
+  color: var(--status-text);
+  border-color: var(--status-critical-border);
+}
+.badge-oversupplied {
+  background: var(--status-neutral-bg);
+  color: var(--status-text);
+  border-color: var(--status-neutral-border);
+}
+
+/* Accessible focus ring & reduced-motion floor */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--sb-cta);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sb-cta) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* =========================================================
     LIGHT MODE ("light theme") utility remaps.
